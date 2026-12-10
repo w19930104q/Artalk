@@ -22,6 +22,7 @@ const en = {
   /* List */
   counter: '{count} Comments',
   sortLatest: 'Latest',
+  sortHot: 'Recent Hot',
   sortOldest: 'Oldest',
   sortBest: 'Best',
   sortAuthor: 'Author',

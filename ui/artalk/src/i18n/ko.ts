@@ -26,6 +26,7 @@ export default defineLocaleExternal(
     /* List */
     counter: '{count} 댓글',
     sortLatest: '최신순',
+    sortHot: '최근 인기',
     sortOldest: '오래된순',
     sortBest: '베스트순',
     sortAuthor: '작성자순',

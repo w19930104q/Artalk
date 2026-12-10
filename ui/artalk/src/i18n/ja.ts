@@ -26,6 +26,7 @@ export default defineLocaleExternal(
     /* List */
     counter: '{count}件のコメント',
     sortLatest: '最新',
+    sortHot: '最近の人気',
     sortOldest: '最古',
     sortBest: '人気',
     sortAuthor: '著者',

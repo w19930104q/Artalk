@@ -18,9 +18,9 @@ type ParamsCommentList struct {
 	Limit  int `query:"limit" json:"limit" validate:"optional"`   // The limit for pagination
 	Offset int `query:"offset" json:"offset" validate:"optional"` // The offset for pagination
 
-	FlatMode      bool   `query:"flat_mode" json:"flat_mode" validate:"optional"`                             // Enable flat_mode
-	SortBy        string `query:"sort_by" json:"sort_by" enums:"date_asc,date_desc,vote" validate:"optional"` // Sort by condition
-	ViewOnlyAdmin bool   `query:"view_only_admin" json:"view_only_admin" validate:"optional"`                 // Only show comments by admin
+	FlatMode      bool   `query:"flat_mode" json:"flat_mode" validate:"optional"`                                 // Enable flat_mode
+	SortBy        string `query:"sort_by" json:"sort_by" enums:"date_asc,date_desc,vote,hot" validate:"optional"` // Sort by condition
+	ViewOnlyAdmin bool   `query:"view_only_admin" json:"view_only_admin" validate:"optional"`                     // Only show comments by admin
 
 	Search string `query:"search" json:"search" validate:"optional"` // Search keywords
 

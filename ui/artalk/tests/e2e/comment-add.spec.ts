@@ -59,7 +59,7 @@ test('Comment add, reply, sort, and reload', async ({ page }) => {
     page.waitForResponse(
       (response) => new URL(response.url()).searchParams.get('sort_by') === 'date_asc',
     ),
-    page.locator('.atk-dropdown-item').nth(2).click(),
+    page.locator('.atk-dropdown-item').nth(3).click(),
   ])
   expect(sorted.ok()).toBe(true)
   await expect(page.locator('.atk-list').getByText(replyContent)).toBeVisible()

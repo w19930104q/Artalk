@@ -532,7 +532,7 @@ describe('existing API and plugin compatibility', () => {
     const artalk = await initialize(api, { listSort: true })
     artalk.update({ locale: 'zh-CN' })
     expect(artalk.getEl().querySelectorAll('.atk-dropdown')).toHaveLength(1)
-    artalk.getEl().querySelectorAll<HTMLElement>('.atk-dropdown-item span')[1].click()
+    artalk.getEl().querySelectorAll<HTMLElement>('.atk-dropdown-item span')[2].click()
     await vi.waitFor(() => expect(api.comments.getComments).toHaveBeenCalledTimes(2))
     expect(api.comments.getComments).toHaveBeenLastCalledWith(
       expect.objectContaining({ sort_by: 'vote' }),
@@ -541,6 +541,30 @@ describe('existing API and plugin compatibility', () => {
     const params = {}
     artalk.getConf().listFetchParamsModifier!(params)
     expect(params).toEqual({ sort_by: 'vote' })
+  })
+
+  it('offers recent hot sorting and sends the hot sort parameter', async () => {
+    const api = mockApi()
+    const artalk = await initialize(api, { listSort: true })
+    const items = artalk.getEl().querySelectorAll<HTMLElement>('.atk-dropdown-item span')
+    expect([...items].map((item) => item.textContent)).toEqual([
+      $t('sortLatest'),
+      $t('sortHot'),
+      $t('sortBest'),
+      $t('sortOldest'),
+      $t('sortAuthor'),
+    ])
+
+    items[1].click()
+    await vi.waitFor(() => expect(api.comments.getComments).toHaveBeenCalledTimes(2))
+    expect(api.comments.getComments).toHaveBeenLastCalledWith(
+      expect.objectContaining({ sort_by: 'hot' }),
+      expect.anything(),
+    )
+
+    const params = {}
+    artalk.getConf().listFetchParamsModifier!(params)
+    expect(params).toEqual({ sort_by: 'hot' })
   })
 
   it('replaces numbered pages, bounds page input, and cancels pending input on destroy', async () => {

@@ -26,6 +26,7 @@ export default defineLocaleExternal(
     /* List */
     counter: '{count} Yorum',
     sortLatest: 'En Yeni',
+    sortHot: 'Son popüler',
     sortOldest: 'En Eski',
     sortBest: 'En İyi',
     sortAuthor: 'Yazar',

@@ -24,6 +24,7 @@ const zhCN: I18n = {
   /* List */
   counter: '{count} 条评论',
   sortLatest: '最新',
+  sortHot: '近期热门',
   sortOldest: '最早',
   sortBest: '最热',
   sortAuthor: '作者',

@@ -2,6 +2,8 @@
 package comments_get
 
 import (
+	"time"
+
 	"github.com/artalkjs/artalk/v2/internal/dao"
 	"github.com/artalkjs/artalk/v2/internal/entity"
 	"gorm.io/gorm"
@@ -31,15 +33,16 @@ func FindComments(dao *dao.Dao, opts QueryOptions, pg FindOptions) ([]entity.Com
 
 	// First query
 	var comments []*entity.Comment
-	dao.DB().Model(&entity.Comment{}).
+	commentQuery := dao.DB().Model(&entity.Comment{}).
 		Scopes(scopes...).
 		Scopes(func(d *gorm.DB) *gorm.DB {
 			if pg.Nested {
 				d.Scopes(OnlyRoot()) // Nested mode get only the root comments
 			}
 			return d
-		}).
-		Order(GetSortSQL(opts.Scope, opts.SortBy)).
+		})
+	commentQuery = ApplyCommentSort(commentQuery, dao, opts.Scope, opts.SortBy, time.Now())
+	commentQuery.
 		Offset(pg.Offset).
 		Limit(pg.Limit).
 		Find(&comments)

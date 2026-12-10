@@ -2,6 +2,7 @@ package entity
 
 import (
 	"strings"
+	"time"
 
 	"gorm.io/gorm"
 )
@@ -16,10 +17,13 @@ const (
 )
 
 type Vote struct {
-	gorm.Model
+	ID        uint      `gorm:"primarykey"`
+	CreatedAt time.Time `gorm:"index:idx_votes_hot_window,priority:2"`
+	UpdatedAt time.Time
+	DeletedAt gorm.DeletedAt `gorm:"index"`
 
-	TargetID uint     `gorm:"index"` // 投票对象
-	Type     VoteType `gorm:"index"`
+	TargetID uint     `gorm:"index;index:idx_votes_hot_window,priority:3"` // 投票对象
+	Type     VoteType `gorm:"index;index:idx_votes_hot_window,priority:1"`
 
 	UserID uint `gorm:"index"` // 投票者
 	UA     string

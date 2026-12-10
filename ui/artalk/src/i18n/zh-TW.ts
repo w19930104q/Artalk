@@ -24,6 +24,7 @@ export default defineLocaleExternal('zh-TW', {
   /* List */
   counter: '{count} 條評論',
   sortLatest: '最新',
+  sortHot: '近期熱門',
   sortOldest: '最舊',
   sortBest: '最熱',
   sortAuthor: '作者',

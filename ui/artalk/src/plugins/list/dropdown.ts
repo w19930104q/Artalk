@@ -26,6 +26,14 @@ export const Dropdown: ArtalkPlugin = (ctx) => {
           },
         ],
         [
+          $t('sortHot'),
+          () => {
+            reloadUseParamsEditor((p) => {
+              p.sort_by = 'hot'
+            })
+          },
+        ],
+        [
           $t('sortBest'),
           () => {
             reloadUseParamsEditor((p) => {

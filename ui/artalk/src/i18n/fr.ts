@@ -26,6 +26,7 @@ export default defineLocaleExternal(
     /* List */
     counter: '{count} Commentaires',
     sortLatest: 'Les plus récents',
+    sortHot: 'Populaire récent',
     sortOldest: 'Les plus anciens',
     sortBest: 'Meilleurs',
     sortAuthor: 'Auteur',

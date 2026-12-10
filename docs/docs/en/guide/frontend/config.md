@@ -331,7 +331,7 @@ Downvote button (hidden by default).
 - Type: `Boolean`
 - Default: `true`
 
-Hover over the "n comments" in the top left of the comment list to display a floating dropdown, allowing the comment list to be sorted and filtered according to "latest / hottest / earliest / author".
+Hover over the "n comments" in the top left of the comment list to display a floating dropdown, allowing the comment list to be sorted and filtered according to "latest / recent hot / best / earliest / author". The recent-hot order uses up-votes from the last seven days, with newer votes weighted more heavily; pinned comments remain at the top.
 
 ### imgUpload
 

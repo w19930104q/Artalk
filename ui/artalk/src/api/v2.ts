@@ -1210,7 +1210,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** The site name of your content scope */
         site_name?: string
         /** Sort by condition */
-        sort_by?: 'date_asc' | 'date_desc' | 'vote'
+        sort_by?: 'date_asc' | 'date_desc' | 'vote' | 'hot'
         /** Message center show type */
         type?: 'all' | 'mentions' | 'mine' | 'pending'
         /** Only show comments by admin */

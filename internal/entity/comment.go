@@ -9,8 +9,9 @@ type Comment struct {
 
 	Content string
 
-	PageKey  string `gorm:"index;size:255"`
-	SiteName string `gorm:"index;size:255"`
+	// Composite index supports the public page scope (site_name + page_key).
+	PageKey  string `gorm:"index;index:idx_comments_site_page,priority:2;size:255"`
+	SiteName string `gorm:"index;index:idx_comments_site_page,priority:1;size:255"`
 
 	// SHA-256 of the decoded browser secret. Empty means no guest proof; never
 	// infer ownership for legacy/imported comments from their name or email.

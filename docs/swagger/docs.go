@@ -762,7 +762,8 @@ const docTemplate = `{
                         "enum": [
                             "date_asc",
                             "date_desc",
-                            "vote"
+                            "vote",
+                            "hot"
                         ],
                         "type": "string",
                         "description": "Sort by condition",

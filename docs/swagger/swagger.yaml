@@ -1714,6 +1714,7 @@ paths:
         - date_asc
         - date_desc
         - vote
+        - hot
         in: query
         name: sort_by
         type: string
