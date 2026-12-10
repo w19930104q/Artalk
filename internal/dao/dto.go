@@ -154,11 +154,19 @@ func (dao *Dao) BuildSiteDTO(s *entity.Site) entity.SiteDTO {
 	}
 
 	return entity.SiteDTO{
-		ID:       s.ID,
-		Name:     s.Name,
-		Urls:     splitUrls,
-		UrlsRaw:  s.Urls,
-		FirstUrl: firstUrl,
+		ID:                  s.ID,
+		Name:                s.Name,
+		Urls:                splitUrls,
+		UrlsRaw:             s.Urls,
+		FirstUrl:            firstUrl,
+		QuietHoursEnabled:   s.QuietHoursEnabled,
+		QuietHoursStart:     s.QuietHoursStart,
+		QuietHoursEnd:       s.QuietHoursEnd,
+		QuietHoursTimezone:  s.QuietHoursTimezone,
+		DoNotDisturb:        s.QuietHoursEnabled,
+		DoNotDisturbEnabled: s.QuietHoursEnabled,
+		QuietStart:          s.QuietHoursStart,
+		QuietEnd:            s.QuietHoursEnd,
 	}
 }
 

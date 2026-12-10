@@ -92,6 +92,10 @@ export const zhTW: MessageSchema = {
   logout: '登出',
   logoutConfirm: '確定要登出嗎？',
   loginSelectHint: '請選擇您要登入的帳號：',
+  quietHours: '訊息免打擾',
+  quietHoursHint: '此時段內的評論暫不即時通知，時段結束後合併為一封按站點彙總的郵件和推送。',
+  quietHoursSaving: '儲存中...',
+  quietHoursInvalidTime: '請輸入有效的 HH:MM 時間。',
 }
 
 export default zhTW

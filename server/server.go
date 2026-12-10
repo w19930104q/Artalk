@@ -146,6 +146,7 @@ func admin(app *core.App, api fiber.Router) {
 	h.SiteList(app, api)
 	h.SiteCreate(app, api)
 	h.SiteUpdate(app, api)
+	h.SiteQuietHoursUpdate(app, api)
 	h.SiteDelete(app, api)
 	h.UserList(app, api)
 	h.UserCreate(app, api)

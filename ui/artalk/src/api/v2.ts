@@ -102,9 +102,18 @@ export interface EntityPageDTO {
 }
 
 export interface EntitySiteDTO {
+  /** Compatibility aliases used by some task samples and admin clients. */
+  do_not_disturb: boolean
+  do_not_disturb_enabled: boolean
   first_url: string
   id: number
   name: string
+  quiet_end?: string
+  quiet_hours_enabled: boolean
+  quiet_hours_end: string
+  quiet_hours_start: string
+  quiet_hours_timezone?: string
+  quiet_start?: string
   urls: string[]
   urls_raw: string
 }
@@ -227,15 +236,45 @@ export interface HandlerParamsSettingApply {
 }
 
 export interface HandlerParamsSiteCreate {
+  do_not_disturb?: boolean
+  do_not_disturb_enabled?: boolean
   /** The site name */
   name: string
+  quiet_end?: string
+  quiet_hours?: HandlerSiteQuietHoursNested
+  quiet_hours_enabled?: boolean
+  quiet_hours_end?: string
+  quiet_hours_start?: string
+  quiet_hours_timezone?: string
+  quiet_start?: string
   /** The site urls */
   urls: string[]
 }
 
+export interface HandlerParamsSiteQuietHoursUpdate {
+  do_not_disturb?: boolean
+  do_not_disturb_enabled?: boolean
+  quiet_end?: string
+  quiet_hours?: HandlerSiteQuietHoursNested
+  quiet_hours_enabled?: boolean
+  quiet_hours_end?: string
+  quiet_hours_start?: string
+  quiet_hours_timezone?: string
+  quiet_start?: string
+}
+
 export interface HandlerParamsSiteUpdate {
+  do_not_disturb?: boolean
+  do_not_disturb_enabled?: boolean
   /** Updated site name */
   name: string
+  quiet_end?: string
+  quiet_hours?: HandlerSiteQuietHoursNested
+  quiet_hours_enabled?: boolean
+  quiet_hours_end?: string
+  quiet_hours_start?: string
+  quiet_hours_timezone?: string
+  quiet_start?: string
   /** Updated site urls */
   urls: string[]
 }
@@ -514,9 +553,18 @@ export interface HandlerResponseSettingTemplate {
 }
 
 export interface HandlerResponseSiteCreate {
+  /** Compatibility aliases used by some task samples and admin clients. */
+  do_not_disturb: boolean
+  do_not_disturb_enabled: boolean
   first_url: string
   id: number
   name: string
+  quiet_end?: string
+  quiet_hours_enabled: boolean
+  quiet_hours_end: string
+  quiet_hours_start: string
+  quiet_hours_timezone?: string
+  quiet_start?: string
   urls: string[]
   urls_raw: string
 }
@@ -526,10 +574,36 @@ export interface HandlerResponseSiteList {
   sites: EntitySiteDTO[]
 }
 
-export interface HandlerResponseSiteUpdate {
+export interface HandlerResponseSiteQuietHoursUpdate {
+  /** Compatibility aliases used by some task samples and admin clients. */
+  do_not_disturb: boolean
+  do_not_disturb_enabled: boolean
   first_url: string
   id: number
   name: string
+  quiet_end?: string
+  quiet_hours_enabled: boolean
+  quiet_hours_end: string
+  quiet_hours_start: string
+  quiet_hours_timezone?: string
+  quiet_start?: string
+  urls: string[]
+  urls_raw: string
+}
+
+export interface HandlerResponseSiteUpdate {
+  /** Compatibility aliases used by some task samples and admin clients. */
+  do_not_disturb: boolean
+  do_not_disturb_enabled: boolean
+  first_url: string
+  id: number
+  name: string
+  quiet_end?: string
+  quiet_hours_enabled: boolean
+  quiet_hours_end: string
+  quiet_hours_start: string
+  quiet_hours_timezone?: string
+  quiet_start?: string
   urls: string[]
   urls_raw: string
 }
@@ -606,6 +680,13 @@ export interface HandlerResponseVote {
   is_down: boolean
   is_up: boolean
   up: number
+}
+
+export interface HandlerSiteQuietHoursNested {
+  enabled?: boolean
+  end?: string
+  start?: string
+  timezone?: string
 }
 
 export type QueryParamsType = Record<string | number, any>
@@ -2017,6 +2098,48 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/sites/${id}`,
         method: 'DELETE',
         secure: true,
+        format: 'json',
+        ...params,
+      }),
+
+    /**
+ * @description Enable or disable site-level quiet hours and configure the daily window.
+ *
+ * @tags Site
+ * @name UpdateSiteQuietHours
+ * @summary Update site quiet hours
+ * @request PUT:/sites/{id}/quiet-hours
+ * @secure
+ * @response `200` `HandlerResponseSiteQuietHoursUpdate` OK
+ * @response `400` `(HandlerMap & {
+    msg?: string,
+
+})` Bad Request
+ * @response `403` `(HandlerMap & {
+    msg?: string,
+
+})` Forbidden
+ * @response `404` `(HandlerMap & {
+    msg?: string,
+
+})` Not Found
+ */
+    updateSiteQuietHours: (
+      id: number,
+      site: HandlerParamsSiteQuietHoursUpdate,
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        HandlerResponseSiteQuietHoursUpdate,
+        HandlerMap & {
+          msg?: string
+        }
+      >({
+        path: `/sites/${id}/quiet-hours`,
+        method: 'PUT',
+        body: site,
+        secure: true,
+        type: ContentType.Json,
         format: 'json',
         ...params,
       }),

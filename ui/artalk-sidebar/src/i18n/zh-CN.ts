@@ -92,6 +92,10 @@ export const zhCN: MessageSchema = {
   logout: '退出登录',
   logoutConfirm: '确定要退出登录吗？',
   loginSelectHint: '请选择您要登录的账户：',
+  quietHours: '消息免打扰',
+  quietHoursHint: '此时段内的评论暂不即时通知，时段结束后合并为一封按站点汇总的邮件和推送。',
+  quietHoursSaving: '保存中...',
+  quietHoursInvalidTime: '请输入有效的 HH:MM 时间。',
 }
 
 export default zhCN

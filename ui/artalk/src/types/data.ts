@@ -124,6 +124,24 @@ export interface SiteData {
 
   /** 站点主 URL */
   first_url: string
+
+  /** 站点级免打扰开关 */
+  quiet_hours_enabled?: boolean
+
+  /** 免打扰开始时间 HH:MM */
+  quiet_hours_start?: string
+
+  /** 免打扰结束时间 HH:MM（跨天） */
+  quiet_hours_end?: string
+
+  /** 免打扰时区 */
+  quiet_hours_timezone?: string
+
+  /** 免打扰开关兼容字段 */
+  do_not_disturb?: boolean
+  do_not_disturb_enabled?: boolean
+  quiet_start?: string
+  quiet_end?: string
 }
 
 export interface UserData {

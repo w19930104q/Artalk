@@ -21,7 +21,8 @@ func (pusher *NotifyPusher) checkNeedSendEmailToUser(comment *entity.Comment, pa
 	}
 
 	// 对方是管理员，但是管理员邮件接收关闭 (用于开启多元推送后禁用邮件通知管理员)
-	if pusher.dao.FetchUserForComment(parentComment).IsAdmin && !pusher.conf.Email.Enabled {
+	if pusher.dao.FetchUserForComment(parentComment).IsAdmin &&
+		(pusher.conf.Email == nil || !pusher.conf.Email.Enabled) {
 		return false
 	}
 
@@ -30,7 +31,7 @@ func (pusher *NotifyPusher) checkNeedSendEmailToUser(comment *entity.Comment, pa
 
 func (pusher *NotifyPusher) checkNeedSendEmailToAdmin(comment *entity.Comment, parentComment *entity.Comment, admin *entity.User) bool {
 	// 配置文件关闭管理员邮件接收
-	if !pusher.conf.Email.Enabled {
+	if pusher.conf.Email == nil || !pusher.conf.Email.Enabled {
 		return false
 	}
 

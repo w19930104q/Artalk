@@ -95,6 +95,10 @@ export const ja: MessageSchema = {
   logout: 'ログアウト',
   logoutConfirm: 'ログアウトしてもよろしいですか？',
   loginSelectHint: 'ログインするアカウントを選択してください：',
+  quietHours: 'Quiet hours',
+  quietHoursHint: 'Comments in this window are queued and sent as one digest when the window ends.',
+  quietHoursSaving: 'Saving...',
+  quietHoursInvalidTime: 'Enter a valid HH:MM time.',
 }
 
 export default ja

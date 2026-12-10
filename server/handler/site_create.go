@@ -14,6 +14,7 @@ import (
 type ParamsSiteCreate struct {
 	Name string   `json:"name" validate:"required"` // The site name
 	Urls []string `json:"urls" validate:"required"` // The site urls
+	SiteQuietHoursParams
 }
 
 type ResponseSiteCreate struct {
@@ -55,6 +56,9 @@ func SiteCreate(app *core.App, router fiber.Router) {
 		site := entity.Site{}
 		site.Name = p.Name
 		site.Urls = strings.Join(p.Urls, ",")
+		if err := applySiteQuietHours(&site, p.SiteQuietHoursParams); err != nil {
+			return common.RespError(c, 400, err.Error())
+		}
 		err := app.Dao().CreateSite(&site)
 		if err != nil {
 			return common.RespError(c, 500, i18n.T("{{name}} creation failed", Map{"name": i18n.T("Site")}))

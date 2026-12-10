@@ -97,6 +97,10 @@ export const ru: MessageSchema = {
   logout: 'Выйти',
   logoutConfirm: 'Вы уверены, что хотите выйти?',
   loginSelectHint: 'Пожалуйста, выберите аккаунт, с которым вы хотите войти:',
+  quietHours: 'Quiet hours',
+  quietHoursHint: 'Comments in this window are queued and sent as one digest when the window ends.',
+  quietHoursSaving: 'Saving...',
+  quietHoursInvalidTime: 'Enter a valid HH:MM time.',
 }
 
 export default ru

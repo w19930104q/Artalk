@@ -94,6 +94,10 @@ export const en = {
   logout: 'Logout',
   logoutConfirm: 'Are you sure you want to log out?',
   loginSelectHint: 'Please select the account you wish to log into:',
+  quietHours: 'Quiet hours',
+  quietHoursHint: 'Comments in this window are queued and sent as one digest when the window ends.',
+  quietHoursSaving: 'Saving...',
+  quietHoursInvalidTime: 'Enter a valid HH:MM time.',
 }
 
 export default en

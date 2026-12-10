@@ -15,6 +15,7 @@ import (
 type ParamsSiteUpdate struct {
 	Name string   `json:"name" validate:"required"` // Updated site name
 	Urls []string `json:"urls" validate:"required"` // Updated site urls
+	SiteQuietHoursParams
 }
 
 type ResponseSiteUpdate struct {
@@ -90,6 +91,9 @@ func SiteUpdate(app *core.App, router fiber.Router) {
 		// 修改 site
 		site.Name = p.Name
 		site.Urls = strings.Join(p.Urls, ",")
+		if err := applySiteQuietHours(&site, p.SiteQuietHoursParams); err != nil {
+			return common.RespError(c, 400, err.Error())
+		}
 
 		err := app.Dao().UpdateSite(&site)
 		if err != nil {

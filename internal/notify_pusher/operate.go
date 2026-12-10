@@ -6,6 +6,12 @@ import (
 
 // 通知发送 (from comment to parentComment)
 func (pusher *NotifyPusher) Push(comment *entity.Comment, pComment *entity.Comment) {
+	// Site-level quiet hours defer the whole notification fan-out into one
+	// durable digest that is delivered when the window ends.
+	if pusher.deferToQuietDigest(comment, pComment) {
+		return
+	}
+
 	isRootComment := pComment == nil || pComment.IsEmpty()
 
 	// ==============

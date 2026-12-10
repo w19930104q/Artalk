@@ -14,6 +14,7 @@ type NotifyWebHookReqBody struct {
 	NotifyBody    string      `json:"notify_body"`
 	Comment       interface{} `json:"comment"`
 	ParentComment interface{} `json:"parent_comment"`
+	Digest        interface{} `json:"digest,omitempty"`
 }
 
 // WebHook 发送

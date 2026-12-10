@@ -222,11 +222,28 @@ definitions:
     type: object
   entity.SiteDTO:
     properties:
+      do_not_disturb:
+        description: Compatibility aliases used by some task samples and admin clients.
+        type: boolean
+      do_not_disturb_enabled:
+        type: boolean
       first_url:
         type: string
       id:
         type: integer
       name:
+        type: string
+      quiet_end:
+        type: string
+      quiet_hours_enabled:
+        type: boolean
+      quiet_hours_end:
+        type: string
+      quiet_hours_start:
+        type: string
+      quiet_hours_timezone:
+        type: string
+      quiet_start:
         type: string
       urls:
         items:
@@ -235,9 +252,14 @@ definitions:
       urls_raw:
         type: string
     required:
+    - do_not_disturb
+    - do_not_disturb_enabled
     - first_url
     - id
     - name
+    - quiet_hours_enabled
+    - quiet_hours_end
+    - quiet_hours_start
     - urls
     - urls_raw
     type: object
@@ -449,8 +471,26 @@ definitions:
     type: object
   handler.ParamsSiteCreate:
     properties:
+      do_not_disturb:
+        type: boolean
+      do_not_disturb_enabled:
+        type: boolean
       name:
         description: The site name
+        type: string
+      quiet_end:
+        type: string
+      quiet_hours:
+        $ref: '#/definitions/handler.SiteQuietHoursNested'
+      quiet_hours_enabled:
+        type: boolean
+      quiet_hours_end:
+        type: string
+      quiet_hours_start:
+        type: string
+      quiet_hours_timezone:
+        type: string
+      quiet_start:
         type: string
       urls:
         description: The site urls
@@ -461,10 +501,49 @@ definitions:
     - name
     - urls
     type: object
+  handler.ParamsSiteQuietHoursUpdate:
+    properties:
+      do_not_disturb:
+        type: boolean
+      do_not_disturb_enabled:
+        type: boolean
+      quiet_end:
+        type: string
+      quiet_hours:
+        $ref: '#/definitions/handler.SiteQuietHoursNested'
+      quiet_hours_enabled:
+        type: boolean
+      quiet_hours_end:
+        type: string
+      quiet_hours_start:
+        type: string
+      quiet_hours_timezone:
+        type: string
+      quiet_start:
+        type: string
+    type: object
   handler.ParamsSiteUpdate:
     properties:
+      do_not_disturb:
+        type: boolean
+      do_not_disturb_enabled:
+        type: boolean
       name:
         description: Updated site name
+        type: string
+      quiet_end:
+        type: string
+      quiet_hours:
+        $ref: '#/definitions/handler.SiteQuietHoursNested'
+      quiet_hours_enabled:
+        type: boolean
+      quiet_hours_end:
+        type: string
+      quiet_hours_start:
+        type: string
+      quiet_hours_timezone:
+        type: string
+      quiet_start:
         type: string
       urls:
         description: Updated site urls
@@ -1055,11 +1134,28 @@ definitions:
     type: object
   handler.ResponseSiteCreate:
     properties:
+      do_not_disturb:
+        description: Compatibility aliases used by some task samples and admin clients.
+        type: boolean
+      do_not_disturb_enabled:
+        type: boolean
       first_url:
         type: string
       id:
         type: integer
       name:
+        type: string
+      quiet_end:
+        type: string
+      quiet_hours_enabled:
+        type: boolean
+      quiet_hours_end:
+        type: string
+      quiet_hours_start:
+        type: string
+      quiet_hours_timezone:
+        type: string
+      quiet_start:
         type: string
       urls:
         items:
@@ -1068,9 +1164,14 @@ definitions:
       urls_raw:
         type: string
     required:
+    - do_not_disturb
+    - do_not_disturb_enabled
     - first_url
     - id
     - name
+    - quiet_hours_enabled
+    - quiet_hours_end
+    - quiet_hours_start
     - urls
     - urls_raw
     type: object
@@ -1086,13 +1187,30 @@ definitions:
     - count
     - sites
     type: object
-  handler.ResponseSiteUpdate:
+  handler.ResponseSiteQuietHoursUpdate:
     properties:
+      do_not_disturb:
+        description: Compatibility aliases used by some task samples and admin clients.
+        type: boolean
+      do_not_disturb_enabled:
+        type: boolean
       first_url:
         type: string
       id:
         type: integer
       name:
+        type: string
+      quiet_end:
+        type: string
+      quiet_hours_enabled:
+        type: boolean
+      quiet_hours_end:
+        type: string
+      quiet_hours_start:
+        type: string
+      quiet_hours_timezone:
+        type: string
+      quiet_start:
         type: string
       urls:
         items:
@@ -1101,9 +1219,57 @@ definitions:
       urls_raw:
         type: string
     required:
+    - do_not_disturb
+    - do_not_disturb_enabled
     - first_url
     - id
     - name
+    - quiet_hours_enabled
+    - quiet_hours_end
+    - quiet_hours_start
+    - urls
+    - urls_raw
+    type: object
+  handler.ResponseSiteUpdate:
+    properties:
+      do_not_disturb:
+        description: Compatibility aliases used by some task samples and admin clients.
+        type: boolean
+      do_not_disturb_enabled:
+        type: boolean
+      first_url:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      quiet_end:
+        type: string
+      quiet_hours_enabled:
+        type: boolean
+      quiet_hours_end:
+        type: string
+      quiet_hours_start:
+        type: string
+      quiet_hours_timezone:
+        type: string
+      quiet_start:
+        type: string
+      urls:
+        items:
+          type: string
+        type: array
+      urls_raw:
+        type: string
+    required:
+    - do_not_disturb
+    - do_not_disturb_enabled
+    - first_url
+    - id
+    - name
+    - quiet_hours_enabled
+    - quiet_hours_end
+    - quiet_hours_start
     - urls
     - urls_raw
     type: object
@@ -1276,6 +1442,17 @@ definitions:
     - is_down
     - is_up
     - up
+    type: object
+  handler.SiteQuietHoursNested:
+    properties:
+      enabled:
+        type: boolean
+      end:
+        type: string
+      start:
+        type: string
+      timezone:
+        type: string
     type: object
 info:
   contact:
@@ -2721,6 +2898,64 @@ paths:
       security:
       - ApiKeyAuth: []
       summary: Update Site
+      tags:
+      - Site
+  /sites/{id}/quiet-hours:
+    put:
+      consumes:
+      - application/json
+      description: Enable or disable site-level quiet hours and configure the daily
+        window.
+      operationId: UpdateSiteQuietHours
+      parameters:
+      - description: The site ID you want to update
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: The quiet-hours configuration
+        in: body
+        name: site
+        required: true
+        schema:
+          $ref: '#/definitions/handler.ParamsSiteQuietHoursUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ResponseSiteQuietHoursUpdate'
+        "400":
+          description: Bad Request
+          schema:
+            allOf:
+            - $ref: '#/definitions/handler.Map'
+            - properties:
+                msg:
+                  type: string
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/handler.Map'
+            - properties:
+                msg:
+                  type: string
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/handler.Map'
+            - properties:
+                msg:
+                  type: string
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update site quiet hours
       tags:
       - Site
   /sso/exchange:

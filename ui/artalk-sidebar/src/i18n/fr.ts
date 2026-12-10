@@ -98,6 +98,10 @@ export const fr: MessageSchema = {
   logout: 'Déconnexion',
   logoutConfirm: 'Êtes-vous sûr de vouloir vous déconnecter ?',
   loginSelectHint: 'Veuillez sélectionner le compte avec lequel vous souhaitez vous connecter :',
+  quietHours: 'Quiet hours',
+  quietHoursHint: 'Comments in this window are queued and sent as one digest when the window ends.',
+  quietHoursSaving: 'Saving...',
+  quietHoursInvalidTime: 'Enter a valid HH:MM time.',
 }
 
 export default fr

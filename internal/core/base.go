@@ -157,7 +157,16 @@ func (app *App) Bootstrap() error {
 }
 
 func (app *App) ResetBootstrapState() error {
-	// close database
+	// call service release funcs
+	if app.service != nil {
+		for name, s := range *app.service {
+			if err := s.Dispose(); err != nil {
+				return fmt.Errorf("service %s release error: %w", name, err)
+			}
+		}
+	}
+
+	// Close storage after background workers have stopped.
 	if app.Dao() != nil {
 		sqlDB, _ := app.Dao().DB().DB()
 		if err := sqlDB.Close(); err != nil {
@@ -172,15 +181,6 @@ func (app *App) ResetBootstrapState() error {
 
 	app.dao = nil
 	app.cache = nil
-
-	// call service release funcs
-	if app.service != nil {
-		for name, s := range *app.service {
-			if err := s.Dispose(); err != nil {
-				return fmt.Errorf("service %s release error: %w", name, err)
-			}
-		}
-	}
 
 	// sync log
 	_ = log.Sync() // ignore error @see https://github.com/uber-go/zap/issues/991

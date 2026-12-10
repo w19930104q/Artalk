@@ -94,6 +94,10 @@ export const ko: MessageSchema = {
   logout: '로그아웃',
   logoutConfirm: '로그아웃하시겠습니까?',
   loginSelectHint: '로그인할 계정을 선택하세요:',
+  quietHours: 'Quiet hours',
+  quietHoursHint: 'Comments in this window are queued and sent as one digest when the window ends.',
+  quietHoursSaving: 'Saving...',
+  quietHoursInvalidTime: 'Enter a valid HH:MM time.',
 }
 
 export default ko

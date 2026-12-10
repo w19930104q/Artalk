@@ -2501,6 +2501,107 @@ const docTemplate = `{
                 }
             }
         },
+        "/sites/{id}/quiet-hours": {
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "Enable or disable site-level quiet hours and configure the daily window.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Site"
+                ],
+                "summary": "Update site quiet hours",
+                "operationId": "UpdateSiteQuietHours",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "The site ID you want to update",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "The quiet-hours configuration",
+                        "name": "site",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handler.ParamsSiteQuietHoursUpdate"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ResponseSiteQuietHoursUpdate"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/handler.Map"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "msg": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/handler.Map"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "msg": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/handler.Map"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "msg": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
         "/sso/exchange": {
             "post": {
                 "description": "Validates a third-party OIDC access token by calling the issuer's /userinfo endpoint, requires a verified email claim, then mints an Artalk session JWT. Use when the surrounding application already runs OIDC and you want Artalk comments to inherit that session without showing Artalk's own login UI.",
@@ -4284,13 +4385,25 @@ const docTemplate = `{
         "entity.SiteDTO": {
             "type": "object",
             "required": [
+                "do_not_disturb",
+                "do_not_disturb_enabled",
                 "first_url",
                 "id",
                 "name",
+                "quiet_hours_enabled",
+                "quiet_hours_end",
+                "quiet_hours_start",
                 "urls",
                 "urls_raw"
             ],
             "properties": {
+                "do_not_disturb": {
+                    "description": "Compatibility aliases used by some task samples and admin clients.",
+                    "type": "boolean"
+                },
+                "do_not_disturb_enabled": {
+                    "type": "boolean"
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -4298,6 +4411,24 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "name": {
+                    "type": "string"
+                },
+                "quiet_end": {
+                    "type": "string"
+                },
+                "quiet_hours_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_hours_end": {
+                    "type": "string"
+                },
+                "quiet_hours_start": {
+                    "type": "string"
+                },
+                "quiet_hours_timezone": {
+                    "type": "string"
+                },
+                "quiet_start": {
                     "type": "string"
                 },
                 "urls": {
@@ -4602,8 +4733,35 @@ const docTemplate = `{
                 "urls"
             ],
             "properties": {
+                "do_not_disturb": {
+                    "type": "boolean"
+                },
+                "do_not_disturb_enabled": {
+                    "type": "boolean"
+                },
                 "name": {
                     "description": "The site name",
+                    "type": "string"
+                },
+                "quiet_end": {
+                    "type": "string"
+                },
+                "quiet_hours": {
+                    "$ref": "#/definitions/handler.SiteQuietHoursNested"
+                },
+                "quiet_hours_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_hours_end": {
+                    "type": "string"
+                },
+                "quiet_hours_start": {
+                    "type": "string"
+                },
+                "quiet_hours_timezone": {
+                    "type": "string"
+                },
+                "quiet_start": {
                     "type": "string"
                 },
                 "urls": {
@@ -4615,6 +4773,38 @@ const docTemplate = `{
                 }
             }
         },
+        "handler.ParamsSiteQuietHoursUpdate": {
+            "type": "object",
+            "properties": {
+                "do_not_disturb": {
+                    "type": "boolean"
+                },
+                "do_not_disturb_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_end": {
+                    "type": "string"
+                },
+                "quiet_hours": {
+                    "$ref": "#/definitions/handler.SiteQuietHoursNested"
+                },
+                "quiet_hours_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_hours_end": {
+                    "type": "string"
+                },
+                "quiet_hours_start": {
+                    "type": "string"
+                },
+                "quiet_hours_timezone": {
+                    "type": "string"
+                },
+                "quiet_start": {
+                    "type": "string"
+                }
+            }
+        },
         "handler.ParamsSiteUpdate": {
             "type": "object",
             "required": [
@@ -4622,8 +4812,35 @@ const docTemplate = `{
                 "urls"
             ],
             "properties": {
+                "do_not_disturb": {
+                    "type": "boolean"
+                },
+                "do_not_disturb_enabled": {
+                    "type": "boolean"
+                },
                 "name": {
                     "description": "Updated site name",
+                    "type": "string"
+                },
+                "quiet_end": {
+                    "type": "string"
+                },
+                "quiet_hours": {
+                    "$ref": "#/definitions/handler.SiteQuietHoursNested"
+                },
+                "quiet_hours_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_hours_end": {
+                    "type": "string"
+                },
+                "quiet_hours_start": {
+                    "type": "string"
+                },
+                "quiet_hours_timezone": {
+                    "type": "string"
+                },
+                "quiet_start": {
                     "type": "string"
                 },
                 "urls": {
@@ -5460,13 +5677,25 @@ const docTemplate = `{
         "handler.ResponseSiteCreate": {
             "type": "object",
             "required": [
+                "do_not_disturb",
+                "do_not_disturb_enabled",
                 "first_url",
                 "id",
                 "name",
+                "quiet_hours_enabled",
+                "quiet_hours_end",
+                "quiet_hours_start",
                 "urls",
                 "urls_raw"
             ],
             "properties": {
+                "do_not_disturb": {
+                    "description": "Compatibility aliases used by some task samples and admin clients.",
+                    "type": "boolean"
+                },
+                "do_not_disturb_enabled": {
+                    "type": "boolean"
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -5474,6 +5703,24 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "name": {
+                    "type": "string"
+                },
+                "quiet_end": {
+                    "type": "string"
+                },
+                "quiet_hours_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_hours_end": {
+                    "type": "string"
+                },
+                "quiet_hours_start": {
+                    "type": "string"
+                },
+                "quiet_hours_timezone": {
+                    "type": "string"
+                },
+                "quiet_start": {
                     "type": "string"
                 },
                 "urls": {
@@ -5505,16 +5752,28 @@ const docTemplate = `{
                 }
             }
         },
-        "handler.ResponseSiteUpdate": {
+        "handler.ResponseSiteQuietHoursUpdate": {
             "type": "object",
             "required": [
+                "do_not_disturb",
+                "do_not_disturb_enabled",
                 "first_url",
                 "id",
                 "name",
+                "quiet_hours_enabled",
+                "quiet_hours_end",
+                "quiet_hours_start",
                 "urls",
                 "urls_raw"
             ],
             "properties": {
+                "do_not_disturb": {
+                    "description": "Compatibility aliases used by some task samples and admin clients.",
+                    "type": "boolean"
+                },
+                "do_not_disturb_enabled": {
+                    "type": "boolean"
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -5522,6 +5781,84 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "name": {
+                    "type": "string"
+                },
+                "quiet_end": {
+                    "type": "string"
+                },
+                "quiet_hours_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_hours_end": {
+                    "type": "string"
+                },
+                "quiet_hours_start": {
+                    "type": "string"
+                },
+                "quiet_hours_timezone": {
+                    "type": "string"
+                },
+                "quiet_start": {
+                    "type": "string"
+                },
+                "urls": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "urls_raw": {
+                    "type": "string"
+                }
+            }
+        },
+        "handler.ResponseSiteUpdate": {
+            "type": "object",
+            "required": [
+                "do_not_disturb",
+                "do_not_disturb_enabled",
+                "first_url",
+                "id",
+                "name",
+                "quiet_hours_enabled",
+                "quiet_hours_end",
+                "quiet_hours_start",
+                "urls",
+                "urls_raw"
+            ],
+            "properties": {
+                "do_not_disturb": {
+                    "description": "Compatibility aliases used by some task samples and admin clients.",
+                    "type": "boolean"
+                },
+                "do_not_disturb_enabled": {
+                    "type": "boolean"
+                },
+                "first_url": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "quiet_end": {
+                    "type": "string"
+                },
+                "quiet_hours_enabled": {
+                    "type": "boolean"
+                },
+                "quiet_hours_end": {
+                    "type": "string"
+                },
+                "quiet_hours_start": {
+                    "type": "string"
+                },
+                "quiet_hours_timezone": {
+                    "type": "string"
+                },
+                "quiet_start": {
                     "type": "string"
                 },
                 "urls": {
@@ -5775,6 +6112,23 @@ const docTemplate = `{
                 },
                 "up": {
                     "type": "integer"
+                }
+            }
+        },
+        "handler.SiteQuietHoursNested": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "end": {
+                    "type": "string"
+                },
+                "start": {
+                    "type": "string"
+                },
+                "timezone": {
+                    "type": "string"
                 }
             }
         }

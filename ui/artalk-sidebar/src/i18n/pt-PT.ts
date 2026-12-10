@@ -96,6 +96,10 @@ export const ptPT: MessageSchema = {
   logout: 'Terminar sessão',
   logoutConfirm: 'Tens a certeza que queres terminar a sessão?',
   loginSelectHint: 'Seleciona a conta com a qual queres iniciar sessão:',
+  quietHours: 'Quiet hours',
+  quietHoursHint: 'Comments in this window are queued and sent as one digest when the window ends.',
+  quietHoursSaving: 'Saving...',
+  quietHoursInvalidTime: 'Enter a valid HH:MM time.',
 }
 
 export default ptPT

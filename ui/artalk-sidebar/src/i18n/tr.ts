@@ -97,6 +97,10 @@ export const tr: MessageSchema = {
   logout: 'Çıkış Yap',
   logoutConfirm: 'Çıkış yapmak istediğinizden emin misiniz?',
   loginSelectHint: 'Lütfen giriş yapmak istediğiniz hesabı seçin:',
+  quietHours: 'Quiet hours',
+  quietHoursHint: 'Comments in this window are queued and sent as one digest when the window ends.',
+  quietHoursSaving: 'Saving...',
+  quietHoursInvalidTime: 'Enter a valid HH:MM time.',
 }
 
 export default tr
