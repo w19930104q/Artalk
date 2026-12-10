@@ -75,6 +75,11 @@ func ValidateRequired(c *fiber.Ctx, destParams interface{}) (isContinue bool, re
 			case reqMethod == "GET" || reqMethod == "DELETE":
 				return c.Query(paramKey)
 			case reqMethod == "POST" || reqMethod == "PUT":
+				// multipart/form-data cannot be decoded into a map by the body
+				// parser, read the field directly for the required check.
+				if strings.HasPrefix(c.Get(fiber.HeaderContentType), fiber.MIMEMultipartForm) {
+					return c.FormValue(paramKey)
+				}
 				var destMap map[string]interface{}
 				err := c.BodyParser(&destMap)
 				if err != nil {

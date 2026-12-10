@@ -192,6 +192,9 @@ img_upload:
   path: ./data/artalk-img/
   # Image size limit (unit: MB)
   max_size: 5
+  # Per-site per-user daily upload limit, 0 means unlimited
+  # (re-uploading an identical image never consumes the quota)
+  daily_limit: 20
   # Image link base path (default: "/static/images/")
   public_path: null
   # Upgit config

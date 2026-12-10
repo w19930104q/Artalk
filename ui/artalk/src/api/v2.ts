@@ -2243,6 +2243,10 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     msg?: string,
 
 })` Forbidden
+ * @response `429` `(HandlerMap & {
+    msg?: string,
+
+})` Too Many Requests
  * @response `500` `(HandlerMap & {
     msg?: string,
 
@@ -2250,11 +2254,19 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
  */
     upload: (
       data: {
+        /** Visitor email (anonymous uploads) */
+        email?: string
         /**
          * Upload file
          * @format binary
          */
         file: File
+        /** Visitor link (anonymous uploads) */
+        link?: string
+        /** Visitor name (anonymous uploads) */
+        name?: string
+        /** Site name the image belongs to */
+        site_name: string
       },
       params: RequestParams = {},
     ) =>

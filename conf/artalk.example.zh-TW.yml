@@ -202,6 +202,9 @@ img_upload:
   path: ./data/artalk-img/
   # 圖片大小限制 (單位：MB)
   max_size: 5
+  # 每個站點、每個使用者每天最多上傳的圖片數量，0 表示不限制
+  # (重複上傳內容相同的圖片不佔用額度)
+  daily_limit: 20
   # 圖片連結基礎路徑 (默認為 "/static/images/")
   public_path: null
   # Upgit 配置

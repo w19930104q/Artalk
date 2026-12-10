@@ -2985,6 +2985,23 @@ paths:
         name: file
         required: true
         type: file
+      - description: Site name the image belongs to
+        in: formData
+        name: site_name
+        required: true
+        type: string
+      - description: Visitor name (anonymous uploads)
+        in: formData
+        name: name
+        type: string
+      - description: Visitor email (anonymous uploads)
+        in: formData
+        name: email
+        type: string
+      - description: Visitor link (anonymous uploads)
+        in: formData
+        name: link
+        type: string
       produces:
       - application/json
       responses:
@@ -3003,6 +3020,15 @@ paths:
               type: object
         "403":
           description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/handler.Map'
+            - properties:
+                msg:
+                  type: string
+              type: object
+        "429":
+          description: Too Many Requests
           schema:
             allOf:
             - $ref: '#/definitions/handler.Map'

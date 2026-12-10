@@ -25,3 +25,5 @@ http:
   proxy_header: ""
 img_upload:
   path: ./data/artalk-img
+  max_size: 5
+  daily_limit: 20

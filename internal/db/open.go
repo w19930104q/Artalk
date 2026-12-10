@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/artalkjs/artalk/v2/internal/config"
 	"github.com/artalkjs/artalk/v2/internal/utils"
@@ -21,12 +22,32 @@ const mysqlCloudSQLTLSConfigName = "cloudsql"
 
 func OpenSQLite(filename string, gormConfig *gorm.Config) (*gorm.DB, error) {
 	if filename == "" {
-		return nil, fmt.Errorf("please set `db.file` option in config file to specify a sqlite database path")
+		return nil, fmt.Errorf("please set `db.file` option in config file to specify the sqlite database path")
 	}
-	if err := utils.EnsureDir(filepath.Dir(filename)); err != nil {
+	// ":memory:" and DSN URIs do not live in a directory on disk.
+	if !strings.HasPrefix(filename, "file::memory:") {
+		if err := utils.EnsureDir(filepath.Dir(filename)); err != nil {
+			return nil, err
+		}
+	}
+
+	// WAL lets readers and one writer work concurrently, and the busy timeout
+	// makes a writer wait instead of failing immediately with SQLITE_BUSY.
+	dsn := filename
+	if !strings.Contains(dsn, "_pragma") {
+		sep := "?"
+		if strings.Contains(dsn, "?") {
+			sep = "&"
+		}
+		dsn += sep + "_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)"
+	}
+
+	gormDB, err := gorm.Open(sqlite.Open(dsn), gormConfig)
+	if err != nil {
 		return nil, err
 	}
-	return gorm.Open(sqlite.Open(filename), gormConfig)
+
+	return gormDB, nil
 }
 
 func OpenMySql(dsn string, gormConfig *gorm.Config, dbConf *config.DBConf) (*gorm.DB, error) {

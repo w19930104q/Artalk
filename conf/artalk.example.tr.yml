@@ -192,6 +192,9 @@ img_upload:
   path: ./data/artalk-img/
   # Resim boyutu sınırı (birim: MB)
   max_size: 5
+  # Site başına kullanıcı başına günlük yükleme sınırı, 0 sınırsız anlamına gelir
+  # (aynı içeriğin yeniden yüklenmesi kotayı tüketmez)
+  daily_limit: 20
   # Resim bağlantısı temel yolu (varsayılan: "/static/images/")
   public_path: null
   # Upgit yapılandırması

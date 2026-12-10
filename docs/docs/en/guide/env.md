@@ -306,6 +306,7 @@ ATK_TRUSTED_DOMAINS_0="https://a.com"
 | Env | Default | Desc | Path |
 | --- | --- | --- | --- |
 | **ATK_IMG_UPLOAD_ENABLED** | `true` | Enable image upload | img_upload.enabled (Upload > Enable image upload) |
+| **ATK_IMG_UPLOAD_DAILY_LIMIT** | `20` | Per-site per-user daily upload limit, 0 means unlimited (re-uploading an identical image never consumes the quota) | img_upload.daily_limit (Upload > Per-site per-user daily upload limit, 0 means unlimited) |
 | **ATK_IMG_UPLOAD_MAX_SIZE** | `5` | Image size limit (unit: MB) | img_upload.max_size (Upload > Image size limit) |
 | **ATK_IMG_UPLOAD_PATH** | `"./data/artalk-img/"` | Image storage | img_upload.path (Upload > Image storage) |
 | **ATK_IMG_UPLOAD_PUBLIC_PATH** | `<nil>` | Image link base path (default: "/static/images/") | img_upload.public_path (Upload > Image link base path) |

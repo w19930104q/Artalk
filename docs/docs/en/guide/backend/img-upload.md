@@ -14,6 +14,7 @@ img_upload:
   enabled: true # Master Switch
   path: ./data/artalk-img/ # Image storage path
   max_size: 5 # Image size limit (Unit: MB)
+  daily_limit: 20 # Maximum distinct images per site per user per day; 0 disables the limit
   public_path: null # Specify the base URL for image links (default is "/static/images/")
   # Use UpGit to upload images to GitHub or image hosting services
   upgit:
@@ -21,6 +22,17 @@ img_upload:
     exec: upgit -c <upgit configuration file path> -t /artalk-img
     del_local: true # Delete local images after uploading
 ```
+
+## Upload Quota
+
+To keep the comment image endpoint from being used as a general file store, Artalk enforces the following limits:
+
+- A single image cannot exceed `max_size` (5MB by default).
+- Each user can upload at most `daily_limit` distinct images per site per day (20 by default). Set it to `0` to disable the quota.
+- The quota is tracked separately per site, per user, and per calendar day; different sites or users never share a bucket.
+- Uploading the exact same content again does not consume more quota. Identity is the SHA-256 hash of the image bytes, so renaming a file does not make it count as new content.
+- When concurrent submissions would overflow the quota, every overflowing request is rejected as a whole batch instead of partially accepting the first few.
+- Administrators are exempt from the upload quota.
 
 ## Using UpGit to Upload to Image Hosting Services
 

@@ -307,6 +307,7 @@ ATK_TRUSTED_DOMAINS_0="https://a.com"
 | 环境变量 | 默认值 | 描述 | 路径 |
 | --- | --- | --- | --- |
 | **ATK_IMG_UPLOAD_ENABLED** | `true` | 启用图片上传 | img_upload.enabled (图片上传 > 启用图片上传) |
+| **ATK_IMG_UPLOAD_DAILY_LIMIT** | `20` | 每个站点、每个用户每天最多上传的图片数量，0 表示不限制 (重复上传内容相同的图片不占用额度) | img_upload.daily_limit (图片上传 > 每个站点每个用户每天最多上传张数，0 表示不限制) |
 | **ATK_IMG_UPLOAD_MAX_SIZE** | `5` | 图片大小限制 (单位：MB) | img_upload.max_size (图片上传 > 图片大小限制) |
 | **ATK_IMG_UPLOAD_PATH** | `"./data/artalk-img/"` | 图片存放路径 | img_upload.path (图片上传 > 图片存放路径) |
 | **ATK_IMG_UPLOAD_PUBLIC_PATH** | `<nil>` | 图片链接基础路径 (默认为 "/static/images/") | img_upload.public_path (图片上传 > 图片链接基础路径) |

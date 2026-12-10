@@ -133,7 +133,16 @@ export default class Upload extends EditorPlugin {
       const customUploaderFn = this.kit.useConf().imgUploader
       if (!customUploaderFn) {
         // 使用 Artalk 进行图片上传
-        resp = (await this.kit.useApi().upload.upload({ file })).data
+        const api = this.kit.useApi()
+        const { link } = this.kit.useUser().getData()
+        resp = (
+          await api.upload.upload({
+            file,
+            site_name: this.kit.useConf().site || '',
+            ...api.getUserFields(),
+            link,
+          })
+        ).data
       } else {
         // 使用自定义的图片上传器
         resp = { public_url: await customUploaderFn(file) }

@@ -9,11 +9,11 @@ import (
 	"github.com/artalkjs/artalk/v2/internal/config"
 	"github.com/artalkjs/artalk/v2/internal/core"
 	"github.com/artalkjs/artalk/v2/internal/dao"
+	"github.com/artalkjs/artalk/v2/internal/db"
 	db_logger "github.com/artalkjs/artalk/v2/internal/db/logger"
 	"github.com/artalkjs/artalk/v2/internal/pkged"
 	"github.com/artalkjs/artalk/v2/internal/utils"
 	"github.com/go-testfixtures/testfixtures/v3"
-	"github.com/libtnb/sqlite"
 	"gorm.io/gorm"
 	"gorm.io/gorm/schema"
 )
@@ -59,8 +59,9 @@ func NewTestApp() (*TestApp, error) {
 	// prepare db folder
 	utils.EnsureDir(filepath.Dir(dbFile.Name()))
 
-	// open a sqlite db
-	dbInstance, err := gorm.Open(sqlite.Open(dbFile.Name()), &gorm.Config{
+	// open a sqlite db through the shared helper so tests exercise the same
+	// WAL journal mode and busy-timeout settings as production
+	dbInstance, err := db.OpenSQLite(dbFile.Name(), &gorm.Config{
 		Logger: db_logger.New(),
 		NamingStrategy: schema.NamingStrategy{
 			TablePrefix: "atk_", // Test table prefix, fixture filenames should match this

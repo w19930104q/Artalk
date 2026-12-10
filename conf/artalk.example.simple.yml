@@ -91,6 +91,8 @@ img_upload:
   enabled: true
   path: ./data/artalk-img/
   max_size: 5
+  # Per-site per-user daily upload limit, 0 means unlimited
+  daily_limit: 20
   public_path: null
   upgit:
     enabled: false

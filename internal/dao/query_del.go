@@ -92,6 +92,10 @@ func (dao *Dao) DelSite(site *entity.Site) error {
 		dao.DelPage(&p)
 	}
 
+	// 删除站点的图片上传额度记录
+	dao.DB().Unscoped().Where("site_name = ?", site.Name).Delete(&entity.ImageUpload{})
+	dao.DB().Unscoped().Where("site_name = ?", site.Name).Delete(&entity.ImageUploadLock{})
+
 	// 删除缓存
 	dao.CacheAction(func(cache *DaoCache) {
 		cache.SiteCacheDel(site)
@@ -120,6 +124,10 @@ func (dao *Dao) DelUser(user *entity.User) error {
 	for _, a := range authIdentity {
 		dao.DelAuthIdentity(&a)
 	}
+
+	// Delete the user's image upload quota records
+	dao.DB().Unscoped().Where("user_id = ?", user.ID).Delete(&entity.ImageUpload{})
+	dao.DB().Unscoped().Where("user_id = ?", user.ID).Delete(&entity.ImageUploadLock{})
 
 	// Clear cache
 	dao.CacheAction(func(cache *DaoCache) {

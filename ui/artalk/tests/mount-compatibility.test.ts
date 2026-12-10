@@ -355,7 +355,14 @@ describe('existing API and plugin compatibility', () => {
     await vi.waitFor(() =>
       expect(editor.getContentRaw()).toContain('![](https://example.com/upload.png)'),
     )
-    expect(api.upload.upload).toHaveBeenCalledWith({ file })
+    expect(api.upload.upload).toHaveBeenCalledWith(
+      expect.objectContaining({
+        file,
+        site_name: 'Test',
+        name: 'Visitor',
+        email: 'visitor@example.com',
+      }),
+    )
     expect(uploader).toHaveBeenCalledTimes(1)
   })
 

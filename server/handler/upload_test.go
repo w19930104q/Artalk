@@ -34,7 +34,7 @@ func TestImageUpload(t *testing.T) {
 	require.NoError(t, png.Encode(&img, image.NewRGBA(image.Rect(0, 0, 1, 1))))
 	post := func(content []byte, token string, status int) handler.ResponseUpload {
 		t.Helper()
-		req := multipartUpload(t, "/upload", "test.png", content, token)
+		req := multipartUpload(t, "/upload", "test.png", content, token, uploadFields())
 		res, err := router.Test(req)
 		require.NoError(t, err)
 		defer res.Body.Close()
@@ -67,10 +67,15 @@ func TestImageUpload(t *testing.T) {
 	require.Equal(t, img.Bytes(), stored)
 }
 
-func multipartUpload(t *testing.T, path, filename string, content []byte, token string) *http.Request {
+func multipartUpload(t *testing.T, path, filename string, content []byte, token string, fields ...map[string]string) *http.Request {
 	t.Helper()
 	var body bytes.Buffer
 	form := multipart.NewWriter(&body)
+	for _, value := range fields {
+		for k, v := range value {
+			require.NoError(t, form.WriteField(k, v))
+		}
+	}
 	file, err := form.CreateFormFile("file", filename)
 	require.NoError(t, err)
 	_, err = file.Write(content)
@@ -82,6 +87,20 @@ func multipartUpload(t *testing.T, path, filename string, content []byte, token 
 		req.Header.Set("Authorization", "Bearer "+token)
 	}
 	return req
+}
+
+// uploadFields is the minimum identity every non-admin upload needs:
+// the site the image belongs to and the anonymous visitor's name/email.
+func uploadFields() map[string]string {
+	return map[string]string{
+		"site_name": "Site A",
+		"name":      "userA",
+		"email":     "user_a@qwqaq.com",
+	}
+}
+
+func decodeJSON(res *http.Response, dest any) error {
+	return json.NewDecoder(res.Body).Decode(dest)
 }
 
 func TestUpgitUploadCleansUpLocalFiles(t *testing.T) {
@@ -127,7 +146,7 @@ esac
 			t.Setenv("ARTALK_TEST_UPGIT", tc.name)
 			upload.Path = t.TempDir()
 			upload.Upgit.DelLocal = tc.delete
-			req := multipartUpload(t, "/upload", "test.png", img.Bytes(), "")
+			req := multipartUpload(t, "/upload", "test.png", img.Bytes(), "", uploadFields())
 			resp, err := router.Test(req)
 			require.NoError(t, err)
 			defer resp.Body.Close()
@@ -157,7 +176,7 @@ func TestUploadStorageFailures(t *testing.T) {
 	require.NoError(t, os.WriteFile(blocked, []byte("keep"), 0600))
 	for _, path := range []string{blocked, filepath.Join(blocked, "child")} {
 		app.Conf().ImgUpload.Path = path
-		response, err := router.Test(multipartUpload(t, "/upload", "test.png", img.Bytes(), ""))
+		response, err := router.Test(multipartUpload(t, "/upload", "test.png", img.Bytes(), "", uploadFields()))
 		require.NoError(t, err)
 		response.Body.Close()
 		require.Equal(t, 500, response.StatusCode)
@@ -165,5 +184,6 @@ func TestUploadStorageFailures(t *testing.T) {
 	contents, err := os.ReadFile(blocked)
 	require.NoError(t, err)
 	require.Equal(t, "keep", string(contents))
-	flowRequest(t, router, "POST", "/upload", map[string]any{}, "", 500)
+	// A request without the required site identity is rejected before any file handling.
+	flowRequest(t, router, "POST", "/upload", map[string]any{}, "", 400)
 }

@@ -127,6 +127,9 @@ img_upload:
   enabled: true
   path: ./data/artalk-img/
   max_size: 5
+  # Limite diário de envios por site e por utilizador, 0 significa ilimitado
+  # (reenviar uma imagem idêntica nunca consome a quota)
+  daily_limit: 20
   public_path: null
   upgit:
     enabled: false
