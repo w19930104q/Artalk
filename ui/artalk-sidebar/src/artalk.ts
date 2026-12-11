@@ -55,10 +55,14 @@ export async function syncArtalkUser(artalk: Context, router: Router) {
   }
 
   // Async check user status (no await)
-  checkUser(artalk, logout)
+  checkUser(artalk, logout, user)
 }
 
-function checkUser(artalk: Context, logout: () => void) {
+function checkUser(
+  artalk: Context,
+  logout: () => void,
+  userStore: ReturnType<typeof useUserStore>,
+) {
   // Get user info from artalk
   const { name, email } = artalk.getUser().getData()
 
@@ -74,6 +78,7 @@ function checkUser(artalk: Context, logout: () => void) {
     .getApi()
     .user.getUserStatus({ email, name })
     .then((res) => {
+      userStore.applyScope(res.data)
       if (res.data.is_admin && !res.data.is_login) {
         logout()
       } else {

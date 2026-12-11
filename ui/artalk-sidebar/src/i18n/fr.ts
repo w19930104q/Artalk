@@ -80,6 +80,9 @@ export const fr: MessageSchema = {
   password: 'Mot de passe',
   passwordEmptyHint: 'Laissez vide pour ne pas changer le mot de passe',
   emailNotify: 'Notification par email',
+  managedSites: 'Sites gérés',
+  managedSitesHint:
+    'Aucun site sélectionné conserve les droits d’administrateur global. Sélectionnez un ou plusieurs sites pour limiter cet administrateur.',
   enabled: 'Activé',
   disabled: 'Désactivé',
   save: 'Sauvegarder',

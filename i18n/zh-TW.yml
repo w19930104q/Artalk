@@ -79,3 +79,4 @@
 "{{name}} is required": "{{name}}必須填寫"
 "{{name}} not found": "{{name}}未找到"
 "{{name}} save failed": "{{name}}保存失敗"
+"Comment was updated by another administrator. Please refresh and try again.": ""

@@ -11,14 +11,16 @@ import (
 )
 
 type ParamsUserCreate struct {
-	Name         string `json:"name" validate:"required"`          // The user name
-	Email        string `json:"email" validate:"required"`         // The user email
-	Password     string `json:"password" validate:"optional"`      // The user password
-	Link         string `json:"link" validate:"optional"`          // The user link
-	IsAdmin      bool   `json:"is_admin" validate:"required"`      // The user is an admin
-	ReceiveEmail bool   `json:"receive_email" validate:"required"` // The user receive email
-	BadgeName    string `json:"badge_name" validate:"optional"`    // The user badge name
-	BadgeColor   string `json:"badge_color" validate:"optional"`   // The user badge color (hex format)
+	Name         string   `json:"name" validate:"required"`          // The user name
+	Email        string   `json:"email" validate:"required"`         // The user email
+	Password     string   `json:"password" validate:"optional"`      // The user password
+	Link         string   `json:"link" validate:"optional"`          // The user link
+	IsAdmin      bool     `json:"is_admin" validate:"required"`      // The user is an admin
+	ReceiveEmail bool     `json:"receive_email" validate:"required"` // The user receive email
+	BadgeName    string   `json:"badge_name" validate:"optional"`    // The user badge name
+	BadgeColor   string   `json:"badge_color" validate:"optional"`   // The user badge color (hex format)
+	SiteIDs      []uint   `json:"site_ids" validate:"optional"`      // Sites managed by this administrator
+	SiteNames    []string `json:"site_names" validate:"optional"`    // Site names managed by this administrator
 }
 
 type ResponseUserCreate struct {
@@ -39,7 +41,7 @@ type ResponseUserCreate struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /users  [post]
 func UserCreate(app *core.App, router fiber.Router) {
-	router.Post("/users", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/users", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		var p ParamsUserCreate
 		if isOK, resp := common.ParamsDecode(c, &p); !isOK {
 			return resp
@@ -54,6 +56,15 @@ func UserCreate(app *core.App, router fiber.Router) {
 		}
 		if p.Link != "" && !utils.ValidateURL(p.Link) {
 			return common.RespError(c, 400, i18n.T("Invalid {{name}}", Map{"name": i18n.T("Link")}))
+		}
+
+		var managedSiteIDs []uint
+		if p.IsAdmin && (p.SiteIDs != nil || p.SiteNames != nil) {
+			siteIDs, resolveErr := resolveRequestedSiteIDs(app, p.SiteIDs, p.SiteNames)
+			if resolveErr != nil {
+				return common.RespError(c, 400, resolveErr.Error())
+			}
+			managedSiteIDs = siteIDs
 		}
 
 		user := entity.User{}
@@ -76,6 +87,12 @@ func UserCreate(app *core.App, router fiber.Router) {
 		err := app.Dao().CreateUser(&user)
 		if err != nil {
 			return common.RespError(c, 500, i18n.T("{{name}} creation failed", Map{"name": i18n.T("User")}))
+		}
+
+		if p.IsAdmin && (p.SiteIDs != nil || p.SiteNames != nil) {
+			if err := app.Dao().ReplaceUserSiteAdmins(user.ID, managedSiteIDs); err != nil {
+				return common.RespError(c, 500, i18n.T("{{name}} save failed", Map{"name": i18n.T("User")}))
+			}
 		}
 
 		return common.RespData(c, ResponseUserCreate{

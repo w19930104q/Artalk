@@ -32,7 +32,7 @@ type ResponseAdminUserList struct {
 // @Failure      403  {object}  Map{msg=string}
 // @Router       /users/{type}  [get]
 func UserList(app *core.App, router fiber.Router) {
-	router.Get("/users/:type?", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Get("/users/:type?", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		listType := c.Params("type", "all") // 默认类型
 
 		var p ParamsUserList

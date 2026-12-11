@@ -33,7 +33,7 @@ type ResponseSiteUpdate struct {
 // @Success      200  {object}  ResponseSiteUpdate
 // @Router       /sites/{id}  [put]
 func SiteUpdate(app *core.App, router fiber.Router) {
-	router.Put("/sites/:id", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Put("/sites/:id", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		id, _ := c.ParamsInt("id")
 
 		var p ParamsSiteUpdate

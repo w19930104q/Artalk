@@ -27,7 +27,7 @@ type ResponseSettingGet struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /settings [get]
 func SettingGet(app *core.App, router fiber.Router) {
-	router.Get("/settings", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Get("/settings", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		dat, err := os.ReadFile(app.Conf().GetCfgFileLoaded())
 		if err != nil {
 			return common.RespError(c, 500, i18n.T("Config file read failed"))

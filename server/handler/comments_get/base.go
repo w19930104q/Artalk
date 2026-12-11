@@ -4,6 +4,9 @@
 package comments_get
 
 import (
+	"slices"
+	"strings"
+
 	"github.com/artalkjs/artalk/v2/internal/dao"
 	"github.com/artalkjs/artalk/v2/internal/entity"
 	"gorm.io/gorm"
@@ -20,6 +23,9 @@ const (
 type QueryOptions struct {
 	User           entity.User
 	GuestTokenHash string
+	// AdminSiteNames is the authenticated administrator's site allowlist.
+	// nil means a global administrator; a non-nil slice is restrictive.
+	AdminSiteNames []string
 
 	Scope Scope
 
@@ -46,6 +52,16 @@ func GetQueryScopes(dao *dao.Dao, opts QueryOptions) func(liteDB) liteDB {
 		// Basic scope
 		q.Scopes(CommonScope(opts.User, opts.GuestTokenHash))
 
+		// A site-scoped administrator must not receive pending rows from a page
+		// outside their assignments through the page scope. The owner exception
+		// in NoPending preserves visibility of their own pending comments.
+		if opts.User.IsAdmin && opts.AdminSiteNames != nil && opts.Scope == ScopePage {
+			siteName := strings.TrimSpace(opts.PagePayload.SiteName)
+			if siteName == "" || !slices.Contains(opts.AdminSiteNames, siteName) {
+				q.Scopes(NoPending(opts.User.ID))
+			}
+		}
+
 		// Search function
 		if opts.Search != "" {
 			q.Scopes(SearchScope(dao, opts.Search))
@@ -66,7 +82,11 @@ func GetQueryScopes(dao *dao.Dao, opts QueryOptions) func(liteDB) liteDB {
 					return dao.GetUserAllCommentIDs(userID)
 				},
 			}),
-			ScopeSite: SiteScopeQuery(opts.SitePayload, opts.User),
+			ScopeSite: SiteScopeQuery(SitePayload{
+				Type:             opts.SitePayload.Type,
+				SiteName:         opts.SitePayload.SiteName,
+				AllowedSiteNames: opts.AdminSiteNames,
+			}, opts.User),
 		}[opts.Scope])
 
 		return q

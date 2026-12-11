@@ -7,6 +7,11 @@ import $t from '@/i18n'
  * 评论内容界面
  */
 export default function renderContent(r: Render) {
+  if (r.data.is_blocked) {
+    renderBlockedContent(r)
+    return
+  }
+
   if (!r.data.is_collapsed) {
     r.$content.innerHTML = r.comment.getContentMarked()
     r.$content.classList.remove('atk-hide', 'atk-collapsed')
@@ -25,6 +30,36 @@ export default function renderContent(r: Render) {
   const contentShowBtn = collapsedInfoEl.querySelector<HTMLElement>('.atk-show-btn')!
   contentShowBtn.addEventListener('click', (e) => {
     e.stopPropagation() // 防止穿透
+
+    if (r.$content.classList.contains('atk-hide')) {
+      r.$content.innerHTML = r.comment.getContentMarked()
+      r.$content.classList.remove('atk-hide')
+      Ui.playFadeInAnim(r.$content)
+      contentShowBtn.innerText = $t('collapse')
+    } else {
+      r.$content.innerHTML = ''
+      r.$content.classList.add('atk-hide')
+      contentShowBtn.innerText = $t('expand')
+    }
+  })
+}
+
+function renderBlockedContent(r: Render) {
+  r.$content.classList.add('atk-hide', 'atk-type-blocked')
+
+  // Readers receive an empty body from the API; administrators and the author
+  // may inspect the original content through the same expand control.
+  const canShowContent = !!r.data.content
+  const blockedInfoEl = Utils.createElement(`
+    <div class="atk-collapsed atk-blocked">
+      <span class="atk-text">${$t('blockedMsg')}</span>
+      ${canShowContent ? `<span class="atk-show-btn">${$t('expand')}</span>` : ''}
+    </div>`)
+  r.$body.insertAdjacentElement('beforeend', blockedInfoEl)
+
+  const contentShowBtn = blockedInfoEl.querySelector<HTMLElement>('.atk-show-btn')
+  contentShowBtn?.addEventListener('click', (e) => {
+    e.stopPropagation()
 
     if (r.$content.classList.contains('atk-hide')) {
       r.$content.innerHTML = r.comment.getContentMarked()

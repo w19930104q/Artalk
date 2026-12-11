@@ -56,6 +56,9 @@ export default defineLocaleExternal(
     deleteConfirm: 'Подтвердить',
     pin: 'Закрепить',
     unpin: 'Открепить',
+    block: 'Заблокировать',
+    unblock: 'Разблокировать',
+    blockedMsg: 'Комментарий заблокирован администратором, содержимое скрыто',
 
     /* Time */
     seconds: 'секунд назад',

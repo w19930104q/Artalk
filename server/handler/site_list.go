@@ -22,7 +22,20 @@ type ResponseSiteList struct {
 // @Router       /sites  [get]
 func SiteList(app *core.App, router fiber.Router) {
 	router.Get("/sites", common.AdminGuard(app, func(c *fiber.Ctx) error {
-		sites := app.Dao().FindAllSiteDTOs()
+		user, err := common.GetUserByReq(app, c)
+		if err != nil || !user.IsAdmin {
+			return common.RespError(c, fiber.StatusForbidden, "Admin access required", Map{"need_login": true})
+		}
+		scope := common.ResolveSiteScope(app.Dao(), user)
+
+		var sites []entity.SiteDTO
+		if scope.Global {
+			sites = app.Dao().FindAllSiteDTOs()
+		} else {
+			for _, site := range app.Dao().FindSitesByIDs(app.Dao().FindUserManagedSiteIDs(user.ID)) {
+				sites = append(sites, app.Dao().BuildSiteDTO(&site))
+			}
+		}
 
 		return common.RespData(c, ResponseSiteList{
 			Sites: sites,

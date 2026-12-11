@@ -1,6 +1,8 @@
 package comments_get
 
 import (
+	"slices"
+
 	"github.com/artalkjs/artalk/v2/internal/entity"
 )
 
@@ -13,8 +15,9 @@ const (
 )
 
 type SitePayload struct {
-	Type     SiteScopeType
-	SiteName string
+	Type             SiteScopeType
+	SiteName         string
+	AllowedSiteNames []string
 }
 
 // Site Scope (for message center & admin)
@@ -25,7 +28,18 @@ func SiteScopeQuery(payload SitePayload, user entity.User) func(liteDB) liteDB {
 			return q.Where("1 = 0")
 		}
 
-		if payload.SiteName != "" {
+		if payload.AllowedSiteNames != nil {
+			if payload.SiteName != "" {
+				if !slices.Contains(payload.AllowedSiteNames, payload.SiteName) {
+					return q.Where("1 = 0")
+				}
+				q.Where("site_name = ?", payload.SiteName)
+			} else if len(payload.AllowedSiteNames) == 0 {
+				q.Where("1 = 0")
+			} else {
+				q.Where("site_name IN ?", payload.AllowedSiteNames)
+			}
+		} else if payload.SiteName != "" {
 			// within a specific site
 			q.Where("site_name = ?", payload.SiteName)
 		}

@@ -14,6 +14,8 @@ interface IUserEditData {
   badge_color: string
   is_admin: boolean
   receive_email: boolean
+  site_ids?: number[]
+  site_names?: string[]
 }
 
 const props = defineProps<{
@@ -29,10 +31,21 @@ const editUser = ref<IUserEditData>()
 
 const isLoading = ref(false)
 const isCreateMode = ref(false)
+const allSites = ref<ArtalkType.SiteData[]>([])
 
 const showFullDetails = ref(false)
 
 onBeforeMount(() => {
+  artalk!.ctx
+    .getApi()
+    .sites.getSites()
+    .then((res) => {
+      allSites.value = res.data.sites
+    })
+    .catch(() => {
+      // The editor can still submit role changes; the backend enforces access.
+    })
+
   if (!props.user) {
     isCreateMode.value = true
     editUser.value = {
@@ -45,11 +58,14 @@ onBeforeMount(() => {
       badge_color: '',
       is_admin: false,
       receive_email: true,
+      site_ids: [],
     }
   } else {
     editUser.value = {
       ...props.user,
       password: '',
+      site_ids: props.user.site_ids ?? [],
+      site_names: props.user.site_names ?? [],
     }
   }
 })
@@ -152,6 +168,17 @@ function submit() {
         <option :value="true">{{ t('admin') }}</option>
       </select>
       <template v-if="editUser.is_admin">
+        <div class="atk-label">{{ t('managedSites') }}</div>
+        <div class="site-assign">
+          <label v-for="site in allSites" :key="site.id" class="site-assign-item">
+            <input v-model="editUser.site_ids" type="checkbox" :value="site.id" />
+            <span>{{ site.name }}</span>
+          </label>
+          <div v-if="allSites.length === 0" class="site-assign-empty">{{ t('noContent') }}</div>
+        </div>
+        <div class="site-assign-hint">{{ t('managedSitesHint') }}</div>
+      </template>
+      <template v-if="editUser.is_admin">
         <div class="atk-label required">{{ t('password') }}</div>
         <input
           v-model="editUser.password"
@@ -225,5 +252,36 @@ function submit() {
     display: inline-block;
     width: 5em;
   }
+}
+
+.site-assign {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 6px;
+
+  .site-assign-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--at-color-font);
+    cursor: pointer;
+
+    input {
+      margin: 0;
+    }
+  }
+
+  .site-assign-empty,
+  .site-assign-hint {
+    color: var(--at-color-meta);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+.site-assign-hint {
+  margin: 0 0 10px;
 }
 </style>

@@ -75,6 +75,9 @@ export const zhTW: MessageSchema = {
   password: '密碼',
   passwordEmptyHint: '留空表示不變更密碼',
   emailNotify: '郵件通知',
+  managedSites: '負責站點',
+  managedSitesHint:
+    '不選擇站點時保留全域管理員權限；選擇一個或多個站點後，該管理員只能管理這些站點。',
   enabled: '啟用',
   disabled: '停用',
   save: '儲存',

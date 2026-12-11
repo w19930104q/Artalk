@@ -58,6 +58,7 @@ func CommentList(app *core.App, router fiber.Router) {
 		// Get current user
 		// A name/email pair is public metadata, not proof of authorship.
 		user, _ := common.GetUserByReq(app, c)
+		adminSiteScope := common.ResolveSiteScope(app.Dao(), user)
 
 		// Query scope
 		scope := cog.ScopePage
@@ -82,7 +83,8 @@ func CommentList(app *core.App, router fiber.Router) {
 			User:           user,
 			GuestTokenHash: common.GuestTokenHash(c),
 
-			Scope: scope,
+			Scope:          scope,
+			AdminSiteNames: adminSiteScope.AllowedSiteNames(),
 
 			SitePayload: cog.SitePayload{
 				Type:     cog.SiteScopeType(p.Type),
@@ -111,6 +113,8 @@ func CommentList(app *core.App, router fiber.Router) {
 		})
 
 		// Get IP region
+		guestTokenHash := common.GuestTokenHash(c)
+		redactBlockedComments(comments, user, adminSiteScope, guestTokenHash)
 		comments = findIPRegionForComments(app, comments)
 
 		// The response data

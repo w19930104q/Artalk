@@ -79,3 +79,4 @@
 "{{name}} is required": "{{name}} gerekli"
 "{{name}} not found": "{{name}} bulunamadı"
 "{{name}} save failed": "{{name}} kaydetme başarısız"
+"Comment was updated by another administrator. Please refresh and try again.": ""

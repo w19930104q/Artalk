@@ -189,12 +189,22 @@ export class SidebarLayer implements ISidebarLayer {
           path: '/sidebar/',
         })
 
-    const { name, email, link, is_admin, token } = this.opts.getUser().getData()
+    const { name, email, link, is_admin, token, site_ids, site_names, global_admin } = this.opts
+      .getUser()
+      .getData()
     const query: any = {
       pageKey: this.opts.getConf().get().pageKey,
       site: this.opts.getConf().get().site || '',
       // Keep profile fields for older sidebars, but never put credentials here.
-      user: JSON.stringify({ name, email, link, is_admin }),
+      user: JSON.stringify({
+        name,
+        email,
+        link,
+        is_admin,
+        site_ids,
+        site_names,
+        global_admin,
+      }),
       time: +new Date(),
     }
 

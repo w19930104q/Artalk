@@ -56,6 +56,9 @@ export default defineLocaleExternal(
     deleteConfirm: '削除を確認',
     pin: 'ピン留め',
     unpin: 'ピン留めを解除',
+    block: 'ブロック',
+    unblock: 'ブロック解除',
+    blockedMsg: 'このコメントは管理者によってブロックされ、内容は非表示です',
 
     /* Time */
     seconds: '秒前',

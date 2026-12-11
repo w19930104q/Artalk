@@ -35,6 +35,12 @@ export interface CommentData {
   /** 是否置顶 */
   is_pinned: boolean
 
+  /** 是否被管理员屏蔽；节点仍保留在列表和计数中 */
+  is_blocked?: boolean
+
+  /** 评论修订版本，用于并发编辑冲突检测 */
+  version?: number
+
   /** 是否已验证 */
   is_verified: boolean
 
@@ -124,6 +130,9 @@ export interface SiteData {
 
   /** 站点主 URL */
   first_url: string
+
+  /** 负责该站点的管理员 ID */
+  admin_ids?: number[]
 }
 
 export interface UserData {
@@ -150,6 +159,15 @@ export interface UserData {
 
   /** 是否允许接收邮件通知 */
   receive_email: boolean
+
+  /** 管理员负责的站点 ID；无赋值的管理员按全局管理员兼容 */
+  site_ids?: number[]
+
+  /** 管理员负责的站点名称 */
+  site_names?: string[]
+
+  /** 是否为全局管理员 */
+  global_admin?: boolean
 }
 
 export interface UserDataForAdmin extends UserData {

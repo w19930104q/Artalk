@@ -56,6 +56,8 @@ func (dao *Dao) BuildCommentDTO(c *entity.Comment) entity.CommentDTO {
 		IsCollapsed:    c.IsCollapsed,
 		IsPending:      c.IsPending,
 		IsPinned:       c.IsPinned,
+		IsBlocked:      c.IsBlocked,
+		Version:        c.Revision,
 		IsAllowReply:   c.IsAllowReply(),
 		IsVerified:     lo.If(user.IsAdmin, true).Else(c.IsVerified),
 		Rid:            c.Rid,
@@ -68,6 +70,7 @@ func (dao *Dao) BuildCommentDTO(c *entity.Comment) entity.CommentDTO {
 		PageKey:        c.PageKey,
 		PageURL:        dao.GetPageAccessibleURL(page, site),
 		SiteName:       c.SiteName,
+		GuestTokenHash: c.GuestTokenHash,
 	}
 }
 
@@ -159,6 +162,7 @@ func (dao *Dao) BuildSiteDTO(s *entity.Site) entity.SiteDTO {
 		Urls:     splitUrls,
 		UrlsRaw:  s.Urls,
 		FirstUrl: firstUrl,
+		AdminIDs: dao.FindSiteAdminUserIDs(s.ID),
 	}
 }
 
@@ -187,6 +191,8 @@ func (dao *Dao) BuildUserDTO(u *entity.User) entity.UserDTO {
 		BadgeColor:   u.BadgeColor,
 		IsAdmin:      u.IsAdmin,
 		ReceiveEmail: u.ReceiveEmail,
+		SiteIDs:      dao.FindUserManagedSiteIDs(u.ID),
+		SiteNames:    dao.FindUserManagedSiteNames(u.ID),
 	}
 }
 

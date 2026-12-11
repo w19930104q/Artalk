@@ -16,6 +16,7 @@ export default function renderActions(r: Render) {
     renderVote,
     renderReply,
     renderCollapse,
+    renderBlock,
     renderModerator,
     renderPin,
     renderEdit,
@@ -78,6 +79,19 @@ function renderCollapse(r: Render) {
     r.comment.getActions().adminEdit('collapsed', collapseBtn)
   })
   return collapseBtn
+}
+
+// 操作按钮 - 屏蔽
+function renderBlock(r: Render) {
+  const blockBtn = new ActionBtn({
+    text: () => (r.data.is_blocked ? $t('unblock') : $t('block')),
+    adminOnly: true,
+  })
+  blockBtn.appendTo(r.$actions)
+  blockBtn.setClick(() => {
+    r.comment.getActions().adminEdit('blocked', blockBtn)
+  })
+  return blockBtn
 }
 
 // 操作按钮 - 审核

@@ -7,7 +7,8 @@ import { useUserStore } from '../stores/user'
 import Pagination from '../components/Pagination.vue'
 
 const nav = useNavStore()
-const { site: curtSite } = storeToRefs(useUserStore())
+const userStore = useUserStore()
+const { site: curtSite, isGlobalAdmin } = storeToRefs(userStore)
 const pages = ref<ArtalkType.PageData[]>([])
 const curtEditPageID = ref<number | null>(null)
 const { t } = useI18n()
@@ -199,7 +200,7 @@ function openPage(url: string) {
 
 <template>
   <div class="atk-page-list-wrap">
-    <div class="atk-header-action-bar" :class="{ bordered: showActBarBorder }">
+    <div v-if="isGlobalAdmin" class="atk-header-action-bar" :class="{ bordered: showActBarBorder }">
       <span class="atk-update-all-title-btn" @click="refreshAllPages()">
         <i class="atk-icon atk-icon-sync" :class="{ 'atk-rotate': refreshBtn.isRun }"></i>
         <span class="atk-text">

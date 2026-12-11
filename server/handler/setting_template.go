@@ -21,7 +21,7 @@ type ResponseSettingTemplate struct {
 // @Success      200  {object}  ResponseSettingTemplate
 // @Router       /settings/template/{locale}  [get]
 func SettingTemplate(app *core.App, router fiber.Router) {
-	router.Get("/settings/template/:locale?", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Get("/settings/template/:locale?", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		var tpl string
 
 		locale := c.Params("locale")

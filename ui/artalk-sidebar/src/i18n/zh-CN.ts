@@ -75,6 +75,9 @@ export const zhCN: MessageSchema = {
   password: '密码',
   passwordEmptyHint: '留空不修改密码',
   emailNotify: '邮件通知',
+  managedSites: '负责站点',
+  managedSitesHint:
+    '不选择站点时保留全局管理员权限；选择一个或多个站点后，该管理员只能管理这些站点。',
   enabled: '开启',
   disabled: '关闭',
   save: '保存',

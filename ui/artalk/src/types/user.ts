@@ -18,6 +18,11 @@ export interface LocalUser {
 
   /** Admin flag */
   is_admin: boolean
+
+  /** Site-scoped administrator assignments */
+  site_ids?: number[]
+  site_names?: string[]
+  global_admin?: boolean
 }
 
 export interface UserManager {

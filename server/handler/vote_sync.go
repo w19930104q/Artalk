@@ -16,7 +16,7 @@ import (
 // @Failure      403  {object}  Map{msg=string}
 // @Router       /votes/sync  [post]
 func VoteSync(app *core.App, router fiber.Router) {
-	router.Post("/votes/sync", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/votes/sync", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		app.Dao().VoteSync()
 
 		return common.RespSuccess(c)

@@ -185,6 +185,9 @@ function delUser(user: ArtalkType.UserDataForAdmin) {
             </span>
           </div>
           <div class="sub">{{ user.email }}</div>
+          <div v-if="user.is_admin && user.site_names?.length" class="sub managed-sites">
+            {{ t('managedSites') }}: {{ user.site_names.join('、') }}
+          </div>
         </div>
         <div class="user-actions">
           <span @click="editUser(user)">{{ t('edit') }}</span>

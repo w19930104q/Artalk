@@ -56,6 +56,9 @@ export default defineLocaleExternal(
     deleteConfirm: 'Onayla',
     pin: 'Sabitle',
     unpin: 'Sabitlemeyi Kaldır',
+    block: 'Engelle',
+    unblock: 'Engeli Kaldır',
+    blockedMsg: 'Bu yorum yönetici tarafından engellendi ve içeriği gizlendi',
 
     /* Time */
     seconds: 'saniye önce',

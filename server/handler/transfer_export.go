@@ -23,7 +23,7 @@ type ResponseTransferExport struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /transfer/export  [get]
 func TransferExport(app *core.App, router fiber.Router) {
-	router.Get("/transfer/export", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Get("/transfer/export", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		var siteNameScope []string
 
 		jsonStr, err := artransfer.RunExportArtrans(app.Dao(), &artransfer.ExportParams{

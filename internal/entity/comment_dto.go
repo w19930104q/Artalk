@@ -13,6 +13,8 @@ type CommentDTO struct {
 	IsCollapsed    bool   `json:"is_collapsed"`
 	IsPending      bool   `json:"is_pending"`
 	IsPinned       bool   `json:"is_pinned"`
+	IsBlocked      bool   `json:"is_blocked"`
+	Version        uint64 `json:"version"`
 	IsAllowReply   bool   `json:"is_allow_reply"`
 	IsVerified     bool   `json:"is_verified"`
 	Rid            uint   `json:"rid"`
@@ -26,4 +28,8 @@ type CommentDTO struct {
 	PageKey        string `json:"page_key"`
 	PageURL        string `json:"page_url"`
 	SiteName       string `json:"site_name"`
+
+	// GuestTokenHash is used only by server-side visibility checks and is never
+	// serialized to API clients.
+	GuestTokenHash string `json:"-"`
 }

@@ -241,6 +241,14 @@
           }
         }
       }
+
+      & > .atk-blocked {
+        border-left: 4px solid #f44336;
+
+        .atk-text {
+          color: var(--at-color-deep);
+        }
+      }
     }
 
     & > .atk-footer {

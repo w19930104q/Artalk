@@ -22,11 +22,26 @@ import (
 func CommentDelete(app *core.App, router fiber.Router) {
 	router.Delete("/comments/:id", common.AdminGuard(app, func(c *fiber.Ctx) error {
 		id, _ := c.ParamsInt("id")
+		commentLock := commentUpdateLocks.GetLock(uint(id))
+		commentLock.Lock()
+		defer commentLock.Unlock()
+
+		adminUser, authErr := common.GetUserByReq(app, c)
+		if authErr != nil || !adminUser.IsAdmin {
+			return common.RespError(c, fiber.StatusForbidden, i18n.T("Admin access required"), Map{"need_login": true})
+		}
+		siteScope := common.ResolveSiteScope(app.Dao(), adminUser)
 
 		// find comment
 		comment := app.Dao().FindComment(uint(id))
 		if comment.IsEmpty() {
 			return common.RespError(c, 404, i18n.T("{{name}} not found", Map{"name": i18n.T("Comment")}))
+		}
+		if !siteScope.CanManageSite(comment.SiteName) {
+			return common.RespError(c, fiber.StatusForbidden, i18n.T("Admin access required"), Map{
+				"need_site_admin": true,
+				"site_name":       comment.SiteName,
+			})
 		}
 
 		// 删除主评论

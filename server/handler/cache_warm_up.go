@@ -18,7 +18,7 @@ import (
 // @Failure      400  {object}  Map{msg=string}
 // @Router       /cache/warm_up  [post]
 func CacheWarmUp(app *core.App, router fiber.Router) {
-	router.Post("/cache/warm_up", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/cache/warm_up", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		if !app.Conf().Cache.Enabled {
 			return common.RespError(c, 400, "cache disabled")
 		}

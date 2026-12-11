@@ -79,3 +79,4 @@
 "{{name}} is required": "{{name}}必须填写"
 "{{name}} not found": "{{name}}未找到"
 "{{name}} save failed": "{{name}}保存失败"
+"Comment was updated by another administrator. Please refresh and try again.": "评论已被其他管理员更新，请刷新后重试。"

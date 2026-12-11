@@ -20,7 +20,7 @@ import (
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /sites/{id}  [delete]
 func SiteDelete(app *core.App, router fiber.Router) {
-	router.Delete("/sites/:id", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Delete("/sites/:id", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		id, _ := c.ParamsInt("id")
 
 		site := app.Dao().FindSiteByID(uint(id))

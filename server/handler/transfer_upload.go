@@ -27,7 +27,7 @@ type ResponseTransferUpload struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /transfer/upload  [post]
 func TransferUpload(app *core.App, router fiber.Router) {
-	router.Post("/transfer/upload", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/transfer/upload", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		// Get file from FormData
 		file, err := c.FormFile("file")
 		if err != nil {

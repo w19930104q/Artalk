@@ -54,6 +54,9 @@ const zhCN: I18n = {
   deleteConfirm: '确认删除',
   pin: '置顶',
   unpin: '取消置顶',
+  block: '屏蔽',
+  unblock: '解除屏蔽',
+  blockedMsg: '该评论已被管理员屏蔽，楼层位置与总数保持不变',
 
   /* Time */
   seconds: '秒前',

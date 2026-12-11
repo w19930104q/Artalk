@@ -9,6 +9,9 @@ interface UserState extends LocalUser {
    * Current site name
    */
   site: string
+  site_ids?: number[]
+  site_names?: string[]
+  global_admin?: boolean
 }
 
 export const useUserStore = defineStore('user', {
@@ -28,9 +31,24 @@ export const useUserStore = defineStore('user', {
       if (!user.checkHasBasicUserInfo()) throw new Error('User is not logged in')
       this.$patch({ ...user.getData(), site: '' })
     },
+    applyScope(scope: { global_admin?: boolean; site_ids?: number[]; site_names?: string[] }) {
+      const siteNames = scope.site_names ?? []
+      this.$patch({
+        global_admin: scope.global_admin ?? siteNames.length === 0,
+        site_ids: scope.site_ids ?? [],
+        site_names: siteNames,
+      })
+      if (this.is_admin && siteNames.length > 0 && !siteNames.includes(this.site)) {
+        this.site = siteNames[0]
+      }
+    },
   },
   getters: {
     avatar: (state) => getGravatar(state.email),
+    isGlobalAdmin: (state): boolean =>
+      state.is_admin &&
+      state.global_admin !== false &&
+      !(Array.isArray(state.site_names) && state.site_names.length > 0),
   },
 })
 

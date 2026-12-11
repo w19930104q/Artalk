@@ -56,6 +56,9 @@ export default defineLocaleExternal(
     deleteConfirm: '삭제 확인',
     pin: '고정',
     unpin: '고정 해제',
+    block: '차단',
+    unblock: '차단 해제',
+    blockedMsg: '이 댓글은 관리자에 의해 차단되었고 내용은 숨겨집니다',
 
     /* Time */
     seconds: '방금 전',

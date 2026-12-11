@@ -144,7 +144,7 @@ describe('existing API and plugin compatibility', () => {
     await vi.waitFor(() => expect(api.comments.getComments).toHaveBeenCalledTimes(2))
     await vi.waitFor(() => expect(artalk.ctx.getData().getLoading()).toBe(false))
     const controls = () => [...listEl.querySelectorAll('.atk-comment [atk-only-admin-show]')]
-    expect(controls()).toHaveLength(5)
+    expect(controls()).toHaveLength(6)
     expect(controls().every((el) => el.classList.contains('atk-hide'))).toBe(true)
     artalk.ctx.getUser().update({ is_admin: true, token: 'admin-token' })
     expect(controls().every((el) => !el.classList.contains('atk-hide'))).toBe(true)

@@ -77,6 +77,9 @@ export const en = {
   password: 'Password',
   passwordEmptyHint: 'leave blank not change your password',
   emailNotify: 'Email notification',
+  managedSites: 'Managed sites',
+  managedSitesHint:
+    'No selected sites keeps global administrator access. Select one or more sites to limit this administrator.',
   enabled: 'Enabled',
   disabled: 'Disabled',
   save: 'Save',

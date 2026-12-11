@@ -8,7 +8,8 @@ const el = ref<HTMLElement | null>(null)
 
 const nav = useNavStore()
 const { siteSwitcherShow: curtShow, sites } = storeToRefs(nav)
-const { site: curtSite } = storeToRefs(useUserStore())
+const userStore = useUserStore()
+const { site: curtSite, isGlobalAdmin } = storeToRefs(userStore)
 
 const router = useRouter()
 const { t } = useI18n()
@@ -43,11 +44,13 @@ const displaySites = computed(() => {
       logoText: site.name.substring(0, 1),
     })
   })
-  displays.push({
-    label: t('siteManage'),
-    name: '__SITE_MANAGEMENT__',
-    logoText: '+',
-  })
+  if (isGlobalAdmin.value) {
+    displays.push({
+      label: t('siteManage'),
+      name: '__SITE_MANAGEMENT__',
+      logoText: '+',
+    })
+  }
   return displays
 })
 

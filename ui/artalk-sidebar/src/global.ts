@@ -29,7 +29,7 @@ function getBootParams() {
     window.history.replaceState({}, '', window.location.pathname)
   }
 
-  let userFromURL: Partial<LocalUser> = {}
+  let userFromURL: Record<string, unknown> = {}
   try {
     const parsed = JSON.parse(p.get('user') || '{}')
     if (parsed && typeof parsed === 'object') userFromURL = parsed
@@ -37,13 +37,26 @@ function getBootParams() {
     // A malformed legacy profile must not prevent credential cleanup or boot.
   }
   const legacyToken = typeof userFromURL.token === 'string' ? userFromURL.token : ''
-  const user: LocalUser = {
+  const asStringArray = (value: unknown): string[] =>
+    Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
+  const asNumberArray = (value: unknown): number[] =>
+    Array.isArray(value) ? value.filter((item): item is number => typeof item === 'number') : []
+  const user: LocalUser & {
+    site_ids?: number[]
+    site_names?: string[]
+    global_admin?: boolean
+  } = {
     name: typeof userFromURL.name === 'string' ? userFromURL.name : '',
     email: typeof userFromURL.email === 'string' ? userFromURL.email : '',
     link: typeof userFromURL.link === 'string' ? userFromURL.link : '',
     token: fragment.get('token') ?? legacyToken,
     is_admin: userFromURL.is_admin === true,
   }
+  const bootSiteIDs = asNumberArray(userFromURL.site_ids)
+  const bootSiteNames = asStringArray(userFromURL.site_names)
+  if (bootSiteIDs.length > 0) user.site_ids = bootSiteIDs
+  if (bootSiteNames.length > 0) user.site_names = bootSiteNames
+  if (typeof userFromURL.global_admin === 'boolean') user.global_admin = userFromURL.global_admin
 
   let darkMode: boolean
   if (p.get('darkMode') != null) {

@@ -4098,6 +4098,18 @@ const docTemplate = `{
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4112,6 +4124,7 @@ const docTemplate = `{
                 "email_encrypted",
                 "id",
                 "is_allow_reply",
+                "is_blocked",
                 "is_collapsed",
                 "is_pending",
                 "is_pinned",
@@ -4124,6 +4137,7 @@ const docTemplate = `{
                 "site_name",
                 "ua",
                 "user_id",
+                "version",
                 "visible",
                 "vote_down",
                 "vote_up"
@@ -4154,6 +4168,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "is_allow_reply": {
+                    "type": "boolean"
+                },
+                "is_blocked": {
                     "type": "boolean"
                 },
                 "is_collapsed": {
@@ -4190,6 +4207,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "user_id": {
+                    "type": "integer"
+                },
+                "version": {
                     "type": "integer"
                 },
                 "visible": {
@@ -4291,6 +4311,12 @@ const docTemplate = `{
                 "urls_raw"
             ],
             "properties": {
+                "admin_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -4347,6 +4373,18 @@ const docTemplate = `{
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4450,6 +4488,10 @@ const docTemplate = `{
                     "description": "The comment ip",
                     "type": "string"
                 },
+                "is_blocked": {
+                    "description": "The comment is_blocked",
+                    "type": "boolean"
+                },
                 "is_collapsed": {
                     "description": "The comment is_collapsed",
                     "type": "boolean"
@@ -4485,6 +4527,10 @@ const docTemplate = `{
                 "ua": {
                     "description": "The comment ua",
                     "type": "string"
+                },
+                "version": {
+                    "description": "Optimistic revision read from the client",
+                    "type": "integer"
                 }
             }
         },
@@ -4708,6 +4754,20 @@ const docTemplate = `{
                 "receive_email": {
                     "description": "The user receive email",
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "description": "Sites managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "description": "Site names managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4772,6 +4832,20 @@ const docTemplate = `{
                 "receive_email": {
                     "description": "The user receive email",
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "description": "Sites managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "description": "Site names managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4979,6 +5053,7 @@ const docTemplate = `{
                 "email_encrypted",
                 "id",
                 "is_allow_reply",
+                "is_blocked",
                 "is_collapsed",
                 "is_pending",
                 "is_pinned",
@@ -4991,6 +5066,7 @@ const docTemplate = `{
                 "site_name",
                 "ua",
                 "user_id",
+                "version",
                 "visible",
                 "vote_down",
                 "vote_up"
@@ -5021,6 +5097,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "is_allow_reply": {
+                    "type": "boolean"
+                },
+                "is_blocked": {
                     "type": "boolean"
                 },
                 "is_collapsed": {
@@ -5057,6 +5136,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "user_id": {
+                    "type": "integer"
+                },
+                "version": {
                     "type": "integer"
                 },
                 "visible": {
@@ -5131,6 +5213,7 @@ const docTemplate = `{
                 "email_encrypted",
                 "id",
                 "is_allow_reply",
+                "is_blocked",
                 "is_collapsed",
                 "is_pending",
                 "is_pinned",
@@ -5143,6 +5226,7 @@ const docTemplate = `{
                 "site_name",
                 "ua",
                 "user_id",
+                "version",
                 "visible",
                 "vote_down",
                 "vote_up"
@@ -5173,6 +5257,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "is_allow_reply": {
+                    "type": "boolean"
+                },
+                "is_blocked": {
                     "type": "boolean"
                 },
                 "is_collapsed": {
@@ -5209,6 +5296,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "user_id": {
+                    "type": "integer"
+                },
+                "version": {
                     "type": "integer"
                 },
                 "visible": {
@@ -5467,6 +5557,12 @@ const docTemplate = `{
                 "urls_raw"
             ],
             "properties": {
+                "admin_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -5515,6 +5611,12 @@ const docTemplate = `{
                 "urls_raw"
             ],
             "properties": {
+                "admin_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -5630,6 +5732,18 @@ const docTemplate = `{
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -5692,11 +5806,26 @@ const docTemplate = `{
                 "is_login"
             ],
             "properties": {
+                "global_admin": {
+                    "type": "boolean"
+                },
                 "is_admin": {
                     "type": "boolean"
                 },
                 "is_login": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -5752,6 +5881,18 @@ const docTemplate = `{
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },

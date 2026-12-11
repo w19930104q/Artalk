@@ -34,7 +34,7 @@ type ResponseSiteCreate struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /sites  [post]
 func SiteCreate(app *core.App, router fiber.Router) {
-	router.Post("/sites", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/sites", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		var p ParamsSiteCreate
 		if isOK, resp := common.ParamsDecode(c, &p); !isOK {
 			return resp

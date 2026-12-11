@@ -27,6 +27,11 @@ type Comment struct {
 	IsCollapsed bool `gorm:"default:false"`
 	IsPending   bool `gorm:"default:false"`
 	IsPinned    bool `gorm:"default:false"`
+	IsBlocked   bool `gorm:"default:false"`
+
+	// Revision is the optimistic concurrency token for administrative edits.
+	// It is exposed to API clients as CommentDTO.Version.
+	Revision uint64 `gorm:"not null;default:0"`
 
 	VoteUp   int
 	VoteDown int
@@ -47,5 +52,5 @@ func (c Comment) IsEmpty() bool {
 }
 
 func (c Comment) IsAllowReply() bool {
-	return !c.IsCollapsed && !c.IsPending
+	return !c.IsCollapsed && !c.IsPending && !c.IsBlocked
 }

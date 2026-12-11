@@ -79,3 +79,4 @@
 "{{name}} is required": "{{name}} est obligatoire"
 "{{name}} not found": "{{name}} introuvable"
 "{{name}} save failed": "Échec de la sauvegarde de {{name}}"
+"Comment was updated by another administrator. Please refresh and try again.": ""

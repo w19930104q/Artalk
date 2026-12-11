@@ -85,6 +85,11 @@ func (dao *Dao) DelSite(site *entity.Site) error {
 		return err
 	}
 
+	// Remove administrator assignments before deleting the site.
+	if err := dao.DB().Where("site_id = ?", site.ID).Delete(&entity.SiteAdmin{}).Error; err != nil {
+		return err
+	}
+
 	// 删除所有相关内容
 	var pages []entity.Page
 	dao.DB().Where("site_name = ?", site.Name).Find(&pages)
@@ -103,6 +108,11 @@ func (dao *Dao) DelSite(site *entity.Site) error {
 func (dao *Dao) DelUser(user *entity.User) error {
 	err := dao.DB().Unscoped().Delete(&user).Error
 	if err != nil {
+		return err
+	}
+
+	// Remove site administrator assignments for the deleted account.
+	if err := dao.DB().Where("user_id = ?", user.ID).Delete(&entity.SiteAdmin{}).Error; err != nil {
 		return err
 	}
 

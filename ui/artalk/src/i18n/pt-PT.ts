@@ -56,6 +56,9 @@ export default defineLocaleExternal(
     deleteConfirm: 'Confirmar',
     pin: 'Fixar',
     unpin: 'Desafixar',
+    block: 'Bloquear',
+    unblock: 'Desbloquear',
+    blockedMsg: 'Este comentário foi bloqueado e o seu conteúdo está oculto',
 
     /* Time */
     seconds: 'segundos atrás',

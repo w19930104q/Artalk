@@ -26,7 +26,7 @@ type ParamsPageFetchAll struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /pages/fetch  [post]
 func PageFetchAll(app *core.App, router fiber.Router) {
-	router.Post("/pages/fetch", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/pages/fetch", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		var p ParamsPageFetchAll
 		if isOK, resp := common.ParamsDecode(c, &p); !isOK {
 			return resp

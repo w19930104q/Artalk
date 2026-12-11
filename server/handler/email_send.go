@@ -26,7 +26,7 @@ type ParamsEmailSend struct {
 // @Failure      500  {object}  Map{}
 // @Router       /send_email  [post]
 func EmailSend(app *core.App, router fiber.Router) {
-	router.Post("/send_email", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/send_email", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		var p ParamsEmailSend
 		if isOK, resp := common.ParamsDecode(c, &p); !isOK {
 			return resp

@@ -28,7 +28,7 @@ type ParamsTransferImport struct {
 func TransferImport(app *core.App, router fiber.Router) {
 	var mu sync.Mutex
 
-	router.Post("/transfer/import", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/transfer/import", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		if !mu.TryLock() {
 			return common.RespError(c, fiber.StatusTooManyRequests, "Another import is in progress")
 		}

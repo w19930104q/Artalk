@@ -80,6 +80,9 @@ export const tr: MessageSchema = {
   password: 'Şifre',
   passwordEmptyHint: 'şifrenizi değiştirmeyecekseniz boş bırakın',
   emailNotify: 'E-posta bildirimi',
+  managedSites: 'Yönetilen siteler',
+  managedSitesHint:
+    'Site seçilmezse genel yönetici erişimi korunur. Bu yöneticiyi sınırlamak için bir veya daha fazla site seçin.',
   enabled: 'Etkin',
   disabled: 'Devre Dışı',
   save: 'Kaydet',

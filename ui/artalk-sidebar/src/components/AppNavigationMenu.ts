@@ -59,6 +59,19 @@ export const UserPages: Record<string, PageItem> = {
   },
 }
 
+/**
+ * Pages available to an administrator assigned to one or more sites.
+ * Platform-wide user/site/settings/transfer entries are hidden.
+ */
+export const SiteScopedAdminPages: Record<string, PageItem> = {
+  comments: {
+    ...AdminPages.comments,
+  },
+  pages: {
+    ...AdminPages.pages,
+  },
+}
+
 export interface NavigationStoreProps {
   onGoPage?: (pageName: string) => void
   onGoTab?: (tabName: string) => void
@@ -79,13 +92,17 @@ export interface SearchStateApi {
  */
 export const useNavigationMenu = (props: NavigationStoreProps = {}) => {
   const router = useRouter()
-  const { is_admin: isAdmin } = storeToRefs(useUserStore())
+  const userStore = useUserStore()
+  const { is_admin: isAdmin, isGlobalAdmin } = storeToRefs(userStore)
   const { tabs, curtPage, curtTab, isMobile, isSearchEnabled } = storeToRefs(useNavStore())
 
   /**
    * Pages for current user
    */
-  const pages = computed((): Record<string, PageItem> => (isAdmin.value ? AdminPages : UserPages))
+  const pages = computed((): Record<string, PageItem> => {
+    if (!isAdmin.value) return UserPages
+    return isGlobalAdmin.value ? AdminPages : SiteScopedAdminPages
+  })
 
   /**
    * State for search input

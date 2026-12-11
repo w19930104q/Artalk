@@ -50,6 +50,8 @@ export interface EntityAdminUserDTO {
   link: string
   name: string
   receive_email: boolean
+  site_ids?: number[]
+  site_names?: string[]
 }
 
 export interface EntityCommentDTO {
@@ -65,6 +67,8 @@ export interface EntityCommentDTO {
   is_collapsed: boolean
   is_pending: boolean
   is_pinned: boolean
+  is_blocked: boolean
+  version: number
   is_verified: boolean
   link: string
   nick: string
@@ -107,6 +111,7 @@ export interface EntitySiteDTO {
   name: string
   urls: string[]
   urls_raw: string
+  admin_ids?: number[]
 }
 
 export interface EntityUserDTO {
@@ -118,6 +123,8 @@ export interface EntityUserDTO {
   link: string
   name: string
   receive_email: boolean
+  site_ids?: number[]
+  site_names?: string[]
 }
 
 export type HandlerMap = Record<string, any>
@@ -166,6 +173,10 @@ export interface HandlerParamsCommentUpdate {
   is_pending: boolean
   /** The comment is_pinned */
   is_pinned: boolean
+  /** The comment is_blocked */
+  is_blocked?: boolean
+  /** Optimistic revision read from the client */
+  version?: number
   /** The comment link */
   link?: string
   /** The comment nick */
@@ -274,6 +285,10 @@ export interface HandlerParamsUserCreate {
   password?: string
   /** The user receive email */
   receive_email: boolean
+  /** Sites managed by this administrator */
+  site_ids?: number[]
+  /** Site names managed by this administrator */
+  site_names?: string[]
 }
 
 export interface HandlerParamsUserLogin {
@@ -302,6 +317,10 @@ export interface HandlerParamsUserUpdate {
   password?: string
   /** The user receive email */
   receive_email: boolean
+  /** Sites managed by this administrator */
+  site_ids?: number[]
+  /** Site names managed by this administrator */
+  site_names?: string[]
 }
 
 export interface HandlerParamsVoteCreate {
@@ -385,6 +404,8 @@ export interface HandlerResponseCommentCreate {
   is_collapsed: boolean
   is_pending: boolean
   is_pinned: boolean
+  is_blocked: boolean
+  version: number
   is_verified: boolean
   link: string
   nick: string
@@ -426,6 +447,8 @@ export interface HandlerResponseCommentUpdate {
   is_collapsed: boolean
   is_pending: boolean
   is_pinned: boolean
+  is_blocked: boolean
+  version: number
   is_verified: boolean
   link: string
   nick: string
@@ -563,6 +586,8 @@ export interface HandlerResponseUserCreate {
   link: string
   name: string
   receive_email: boolean
+  site_ids?: number[]
+  site_names?: string[]
 }
 
 export interface HandlerResponseUserInfo {
@@ -584,6 +609,9 @@ export interface HandlerResponseUserLogin {
 export interface HandlerResponseUserStatus {
   is_admin: boolean
   is_login: boolean
+  global_admin?: boolean
+  site_ids?: number[]
+  site_names?: string[]
 }
 
 export interface HandlerResponseUserUpdate {
@@ -599,6 +627,8 @@ export interface HandlerResponseUserUpdate {
   link: string
   name: string
   receive_email: boolean
+  site_ids?: number[]
+  site_names?: string[]
 }
 
 export interface HandlerResponseVote {

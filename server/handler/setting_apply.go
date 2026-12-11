@@ -28,7 +28,7 @@ type ParamsSettingApply struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /settings [put]
 func SettingApply(app *core.App, router fiber.Router) {
-	router.Put("/settings", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Put("/settings", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		var p ParamsSettingApply
 		if isOK, resp := common.ParamsDecode(c, &p); !isOK {
 			return resp

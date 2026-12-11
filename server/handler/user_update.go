@@ -11,14 +11,16 @@ import (
 )
 
 type ParamsUserUpdate struct {
-	Name         string `json:"name" validate:"required"`          // The user name
-	Email        string `json:"email" validate:"required"`         // The user email
-	Password     string `json:"password" validate:"optional"`      // The user password
-	Link         string `json:"link" validate:"optional"`          // The user link
-	IsAdmin      bool   `json:"is_admin" validate:"required"`      // The user is an admin
-	ReceiveEmail bool   `json:"receive_email" validate:"required"` // The user receive email
-	BadgeName    string `json:"badge_name" validate:"optional"`    // The user badge name
-	BadgeColor   string `json:"badge_color" validate:"optional"`   // The user badge color (hex format)
+	Name         string   `json:"name" validate:"required"`          // The user name
+	Email        string   `json:"email" validate:"required"`         // The user email
+	Password     string   `json:"password" validate:"optional"`      // The user password
+	Link         string   `json:"link" validate:"optional"`          // The user link
+	IsAdmin      bool     `json:"is_admin" validate:"required"`      // The user is an admin
+	ReceiveEmail bool     `json:"receive_email" validate:"required"` // The user receive email
+	BadgeName    string   `json:"badge_name" validate:"optional"`    // The user badge name
+	BadgeColor   string   `json:"badge_color" validate:"optional"`   // The user badge color (hex format)
+	SiteIDs      []uint   `json:"site_ids" validate:"optional"`      // Sites managed by this administrator
+	SiteNames    []string `json:"site_names" validate:"optional"`    // Site names managed by this administrator
 }
 
 type ResponseUserUpdate struct {
@@ -41,7 +43,7 @@ type ResponseUserUpdate struct {
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /users/{id}  [put]
 func UserUpdate(app *core.App, router fiber.Router) {
-	router.Put("/users/:id", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Put("/users/:id", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		id, _ := c.ParamsInt("id")
 
 		var p ParamsUserUpdate
@@ -89,6 +91,20 @@ func UserUpdate(app *core.App, router fiber.Router) {
 		err := app.Dao().UpdateUser(&user)
 		if err != nil {
 			return common.RespError(c, 500, i18n.T("{{name}} save failed", Map{"name": i18n.T("User")}))
+		}
+
+		if !p.IsAdmin {
+			if err := app.Dao().ReplaceUserSiteAdmins(user.ID, nil); err != nil {
+				return common.RespError(c, 500, i18n.T("{{name}} save failed", Map{"name": i18n.T("User")}))
+			}
+		} else if p.SiteIDs != nil || p.SiteNames != nil {
+			siteIDs, resolveErr := resolveRequestedSiteIDs(app, p.SiteIDs, p.SiteNames)
+			if resolveErr != nil {
+				return common.RespError(c, 400, resolveErr.Error())
+			}
+			if err := app.Dao().ReplaceUserSiteAdmins(user.ID, siteIDs); err != nil {
+				return common.RespError(c, 500, i18n.T("{{name}} save failed", Map{"name": i18n.T("User")}))
+			}
 		}
 
 		return common.RespData(c, ResponseUserUpdate{

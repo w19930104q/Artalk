@@ -23,6 +23,29 @@ func (dao *Dao) UpdateComment(comment *entity.Comment) error {
 	return nil
 }
 
+// UpdateCommentWithRevision performs a compare-and-set update. It returns false
+// when the stored revision no longer matches expectedRevision, preventing a
+// stale administrative snapshot from overwriting a newer concurrent edit.
+func (dao *Dao) UpdateCommentWithRevision(comment *entity.Comment, expectedRevision uint64) (bool, error) {
+	comment.Revision = expectedRevision + 1
+	result := dao.DB().Model(&entity.Comment{}).
+		Where("id = ? AND revision = ?", comment.ID, expectedRevision).
+		Select("*").
+		Updates(comment)
+	if result.Error != nil {
+		log.Error("Update Comment with revision error: ", result.Error)
+		return false, result.Error
+	}
+	if result.RowsAffected == 0 {
+		return false, nil
+	}
+
+	dao.CacheAction(func(cache *DaoCache) {
+		cache.CommentCacheSave(comment)
+	})
+	return true, nil
+}
+
 func (dao *Dao) UpdateSite(site *entity.Site) error {
 	err := dao.DB().Save(site).Error
 	if err != nil {

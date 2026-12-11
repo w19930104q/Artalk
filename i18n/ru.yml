@@ -79,3 +79,4 @@
 "{{name}} is required": "{{name}} обязательно"
 "{{name}} not found": "{{name}} не найден"
 "{{name}} save failed": "Ошибка сохранения {{name}}"
+"Comment was updated by another administrator. Please refresh and try again.": ""

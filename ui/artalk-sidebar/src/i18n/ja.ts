@@ -78,6 +78,9 @@ export const ja: MessageSchema = {
   password: 'パスワード',
   passwordEmptyHint: '空欄の場合はパスワードを変更しません',
   emailNotify: 'メール通知',
+  managedSites: '管理サイト',
+  managedSitesHint:
+    'サイトを選択しない場合、グローバル管理者権限が残ります。1つ以上のサイトを選択すると、その管理者は選択したサイトのみを管理できます。',
   enabled: '有効',
   disabled: '無効',
   save: '保存',

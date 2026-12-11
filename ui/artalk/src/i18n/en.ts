@@ -52,6 +52,9 @@ const en = {
   deleteConfirm: 'Confirm',
   pin: 'Pin',
   unpin: 'Unpin',
+  block: 'Block',
+  unblock: 'Unblock',
+  blockedMsg: 'This comment has been blocked and its content is hidden',
 
   /* Time */
   seconds: 'seconds ago',

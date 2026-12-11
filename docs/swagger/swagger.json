@@ -4091,6 +4091,18 @@
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4105,6 +4117,7 @@
                 "email_encrypted",
                 "id",
                 "is_allow_reply",
+                "is_blocked",
                 "is_collapsed",
                 "is_pending",
                 "is_pinned",
@@ -4117,6 +4130,7 @@
                 "site_name",
                 "ua",
                 "user_id",
+                "version",
                 "visible",
                 "vote_down",
                 "vote_up"
@@ -4147,6 +4161,9 @@
                     "type": "string"
                 },
                 "is_allow_reply": {
+                    "type": "boolean"
+                },
+                "is_blocked": {
                     "type": "boolean"
                 },
                 "is_collapsed": {
@@ -4183,6 +4200,9 @@
                     "type": "string"
                 },
                 "user_id": {
+                    "type": "integer"
+                },
+                "version": {
                     "type": "integer"
                 },
                 "visible": {
@@ -4284,6 +4304,12 @@
                 "urls_raw"
             ],
             "properties": {
+                "admin_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -4340,6 +4366,18 @@
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4443,6 +4481,10 @@
                     "description": "The comment ip",
                     "type": "string"
                 },
+                "is_blocked": {
+                    "description": "The comment is_blocked",
+                    "type": "boolean"
+                },
                 "is_collapsed": {
                     "description": "The comment is_collapsed",
                     "type": "boolean"
@@ -4478,6 +4520,10 @@
                 "ua": {
                     "description": "The comment ua",
                     "type": "string"
+                },
+                "version": {
+                    "description": "Optimistic revision read from the client",
+                    "type": "integer"
                 }
             }
         },
@@ -4701,6 +4747,20 @@
                 "receive_email": {
                     "description": "The user receive email",
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "description": "Sites managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "description": "Site names managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4765,6 +4825,20 @@
                 "receive_email": {
                     "description": "The user receive email",
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "description": "Sites managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "description": "Site names managed by this administrator",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -4972,6 +5046,7 @@
                 "email_encrypted",
                 "id",
                 "is_allow_reply",
+                "is_blocked",
                 "is_collapsed",
                 "is_pending",
                 "is_pinned",
@@ -4984,6 +5059,7 @@
                 "site_name",
                 "ua",
                 "user_id",
+                "version",
                 "visible",
                 "vote_down",
                 "vote_up"
@@ -5014,6 +5090,9 @@
                     "type": "string"
                 },
                 "is_allow_reply": {
+                    "type": "boolean"
+                },
+                "is_blocked": {
                     "type": "boolean"
                 },
                 "is_collapsed": {
@@ -5050,6 +5129,9 @@
                     "type": "string"
                 },
                 "user_id": {
+                    "type": "integer"
+                },
+                "version": {
                     "type": "integer"
                 },
                 "visible": {
@@ -5124,6 +5206,7 @@
                 "email_encrypted",
                 "id",
                 "is_allow_reply",
+                "is_blocked",
                 "is_collapsed",
                 "is_pending",
                 "is_pinned",
@@ -5136,6 +5219,7 @@
                 "site_name",
                 "ua",
                 "user_id",
+                "version",
                 "visible",
                 "vote_down",
                 "vote_up"
@@ -5166,6 +5250,9 @@
                     "type": "string"
                 },
                 "is_allow_reply": {
+                    "type": "boolean"
+                },
+                "is_blocked": {
                     "type": "boolean"
                 },
                 "is_collapsed": {
@@ -5202,6 +5289,9 @@
                     "type": "string"
                 },
                 "user_id": {
+                    "type": "integer"
+                },
+                "version": {
                     "type": "integer"
                 },
                 "visible": {
@@ -5460,6 +5550,12 @@
                 "urls_raw"
             ],
             "properties": {
+                "admin_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -5508,6 +5604,12 @@
                 "urls_raw"
             ],
             "properties": {
+                "admin_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
                 "first_url": {
                     "type": "string"
                 },
@@ -5623,6 +5725,18 @@
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -5685,11 +5799,26 @@
                 "is_login"
             ],
             "properties": {
+                "global_admin": {
+                    "type": "boolean"
+                },
                 "is_admin": {
                     "type": "boolean"
                 },
                 "is_login": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -5745,6 +5874,18 @@
                 },
                 "receive_email": {
                     "type": "boolean"
+                },
+                "site_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "site_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },

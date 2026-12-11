@@ -18,7 +18,7 @@ import (
 // @Produce      json
 // @Router       /cache/flush  [post]
 func CacheFlush(app *core.App, router fiber.Router) {
-	router.Post("/cache/flush", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Post("/cache/flush", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		if !app.Conf().Cache.Enabled {
 			return common.RespError(c, 400, "cache disabled")
 		}

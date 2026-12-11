@@ -43,6 +43,8 @@ export function comment(id: number, content = `Comment ${id}`): EntityCommentDTO
     is_collapsed: false,
     is_pending: false,
     is_pinned: false,
+    is_blocked: false,
+    version: 0,
     is_verified: false,
     is_allow_reply: true,
     page_key: '/',

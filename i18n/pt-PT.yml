@@ -79,3 +79,4 @@
 "{{name}} is required": "{{name}} é obrigatório"
 "{{name}} not found": "{{name}} não encontrado"
 "{{name}} save failed": "Falha ao guardar {{name}}"
+"Comment was updated by another administrator. Please refresh and try again.": ""

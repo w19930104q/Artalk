@@ -54,6 +54,9 @@ export default defineLocaleExternal('zh-TW', {
   deleteConfirm: '確認刪除',
   pin: '置頂',
   unpin: '取消置頂',
+  block: '封鎖',
+  unblock: '解除封鎖',
+  blockedMsg: '此評論已被管理員封鎖，樓層位置與總數保持不變',
 
   /* Time */
   seconds: '秒前',

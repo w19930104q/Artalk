@@ -20,7 +20,7 @@ import (
 // @Failure      500  {object}  Map{msg=string}
 // @Router       /users/{id}  [delete]
 func UserDelete(app *core.App, router fiber.Router) {
-	router.Delete("/users/:id", common.AdminGuard(app, func(c *fiber.Ctx) error {
+	router.Delete("/users/:id", common.GlobalAdminGuard(app, func(c *fiber.Ctx) error {
 		id, _ := c.ParamsInt("id")
 
 		user := app.Dao().FindUserByID(uint(id))

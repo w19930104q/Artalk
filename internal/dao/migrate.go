@@ -35,7 +35,7 @@ func (dao *Dao) MigrateModels() {
 
 	// Migrate the schema
 	if err := dao.DB().AutoMigrate(&entity.Site{}, &entity.Page{}, &entity.User{},
-		&entity.AuthIdentity{}, &entity.UserEmailVerify{},
+		&entity.AuthIdentity{}, &entity.UserEmailVerify{}, &entity.SiteAdmin{},
 		&entity.Comment{}, &entity.Notify{}, &entity.Vote{}); err != nil {
 		log.Fatal("[DB Migrator] Failed to migrate schema: ", err)
 	}

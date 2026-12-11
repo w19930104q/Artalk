@@ -79,6 +79,9 @@ export const ptPT: MessageSchema = {
   password: 'Palavra-passe',
   passwordEmptyHint: 'Deixa vazio para não alterar a palavra-passe',
   emailNotify: 'Notificação por email',
+  managedSites: 'Sites geridos',
+  managedSitesHint:
+    'Sem sites selecionados, o administrador global mantém acesso total. Selecione um ou mais sites para limitar este administrador.',
   enabled: 'Ativado',
   disabled: 'Desativado',
   save: 'Guardar',

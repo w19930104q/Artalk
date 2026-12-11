@@ -6,4 +6,5 @@ type SiteDTO struct {
 	Urls     []string `json:"urls"`
 	UrlsRaw  string   `json:"urls_raw"`
 	FirstUrl string   `json:"first_url"`
+	AdminIDs []uint   `json:"admin_ids,omitempty"`
 }

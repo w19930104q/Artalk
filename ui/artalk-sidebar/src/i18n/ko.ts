@@ -77,6 +77,9 @@ export const ko: MessageSchema = {
   password: '비밀번호',
   passwordEmptyHint: '비밀번호를 변경하지 않으려면 비워 두세요',
   emailNotify: '이메일 알림',
+  managedSites: '관리 사이트',
+  managedSitesHint:
+    '사이트를 선택하지 않으면 전역 관리자 권한이 유지됩니다. 하나 이상의 사이트를 선택하면 해당 관리자는 선택한 사이트만 관리할 수 있습니다.',
   enabled: '활성화됨',
   disabled: '비활성화됨',
   save: '저장',

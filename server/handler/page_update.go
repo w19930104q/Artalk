@@ -49,11 +49,22 @@ func PageUpdate(app *core.App, router fiber.Router) {
 		if _, ok, resp := common.CheckSiteExist(app, c, p.SiteName); !ok {
 			return resp
 		}
+		adminUser, authErr := common.GetUserByReq(app, c)
+		if authErr != nil || !adminUser.IsAdmin {
+			return common.RespError(c, fiber.StatusForbidden, i18n.T("Admin access required"), Map{"need_login": true})
+		}
+		siteScope := common.ResolveSiteScope(app.Dao(), adminUser)
 
 		// find page
 		var page = app.Dao().FindPageByID(uint(id))
 		if page.IsEmpty() {
 			return common.RespError(c, 404, i18n.T("{{name}} not found", Map{"name": i18n.T("Page")}))
+		}
+		if !siteScope.CanManageSite(page.SiteName) || p.SiteName != page.SiteName {
+			return common.RespError(c, fiber.StatusForbidden, i18n.T("Admin access required"), Map{
+				"need_site_admin": true,
+				"site_name":       page.SiteName,
+			})
 		}
 
 		// 重命名合法性检测

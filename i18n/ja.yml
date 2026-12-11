@@ -79,3 +79,4 @@
 "{{name}} is required": "{{name}}が必要です"
 "{{name}} not found": "{{name}}が見つかりません"
 "{{name}} save failed": "{{name}}の保存に失敗しました"
+"Comment was updated by another administrator. Please refresh and try again.": ""

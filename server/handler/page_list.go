@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"strings"
+
 	"github.com/artalkjs/artalk/v2/internal/core"
 	"github.com/artalkjs/artalk/v2/internal/entity"
 	"github.com/artalkjs/artalk/v2/server/common"
@@ -39,6 +41,13 @@ func PageList(app *core.App, router fiber.Router) {
 			return resp
 		}
 
+		adminUser, authErr := common.GetUserByReq(app, c)
+		if authErr != nil || !adminUser.IsAdmin {
+			return common.RespError(c, fiber.StatusForbidden, "Admin access required", Map{"need_login": true})
+		}
+		siteScope := common.ResolveSiteScope(app.Dao(), adminUser)
+		p.SiteName = strings.TrimSpace(p.SiteName)
+
 		// Prepare query
 		q := app.Dao().DB().Model(&entity.Page{}).Order("created_at DESC")
 		if p.SiteName != "" {
@@ -46,7 +55,20 @@ func PageList(app *core.App, router fiber.Router) {
 				return resp
 			}
 
+			if !siteScope.CanManageSite(p.SiteName) {
+				return common.RespError(c, fiber.StatusForbidden, "Admin access required", Map{
+					"need_site_admin": true,
+					"site_name":       p.SiteName,
+				})
+			}
+
 			q = q.Where("site_name = ?", p.SiteName)
+		} else if !siteScope.Global {
+			if len(siteScope.SiteNames) == 0 {
+				q = q.Where("1 = 0")
+			} else {
+				q = q.Where("site_name IN ?", siteScope.SiteNames)
+			}
 		}
 
 		// Filter before count and pagination. A page key is only unique within a site.

@@ -51,7 +51,7 @@ export default class CommentActions {
   }
 
   /** 管理员 - 评论状态修改 */
-  public adminEdit(type: 'collapsed' | 'pending' | 'pinned', btnElem: ActionBtn) {
+  public adminEdit(type: 'collapsed' | 'pending' | 'pinned' | 'blocked', btnElem: ActionBtn) {
     if (btnElem.isLoading) return // 若正在修改中
 
     btnElem.setLoading(true, `${$t('editing')}...`)

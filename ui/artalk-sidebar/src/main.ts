@@ -9,6 +9,7 @@ import './style.scss'
 import App from './App.vue'
 import { setArtalk } from './global'
 import { setupArtalk, syncArtalkUser } from './artalk'
+import { useUserStore } from './stores/user'
 import './lib/promise-polyfill'
 
 // I18n
@@ -57,6 +58,18 @@ const artalkLoader = () =>
   app.use(i18n)
   app.use(router)
   app.use(pinia)
+
+  router.beforeEach((to) => {
+    const user = useUserStore(pinia)
+    const platformOnlyRoutes = ['/users', '/sites', '/settings', '/transfer']
+    if (user.is_admin && !user.isGlobalAdmin && platformOnlyRoutes.includes(to.path)) {
+      return '/comments'
+    }
+    if (!user.is_admin && to.path !== '/login' && to.path !== '/comments') {
+      return '/comments'
+    }
+    return true
+  })
 
   // user sync from artalk to sidebar
   await syncArtalkUser(artalk.ctx, router)

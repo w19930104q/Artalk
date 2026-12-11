@@ -32,10 +32,18 @@ func CommentGet(app *core.App, router fiber.Router) {
 			user = entity.User{}
 		}
 		guestHash := common.GuestTokenHash(c)
+		siteScope := common.ResolveSiteScope(app.Dao(), user)
 		canRead := func(comment entity.Comment) bool {
-			return !comment.IsEmpty() && (!comment.IsPending || user.IsAdmin ||
-				(user.ID != 0 && user.ID == comment.UserID) ||
-				(guestHash != "" && guestHash == comment.GuestTokenHash))
+			if comment.IsEmpty() {
+				return false
+			}
+			if comment.IsPending &&
+				!(user.IsAdmin && siteScope.CanManageSite(comment.SiteName)) &&
+				!(user.ID != 0 && user.ID == comment.UserID) &&
+				!(guestHash != "" && guestHash == comment.GuestTokenHash) {
+				return false
+			}
+			return true
 		}
 
 		// Find comment by id
@@ -57,10 +65,17 @@ func CommentGet(app *core.App, router fiber.Router) {
 
 		commentDTO := app.Dao().BuildCommentDTO(&comment)
 		commentDTO = fetchIPRegionForComment(app, commentDTO)
+		redactBlockedComment(&commentDTO, user, siteScope, guestHash)
 
 		return common.RespData(c, ResponseCommentGet{
-			Comment:      commentDTO,
-			ReplyComment: replyComment,
+			Comment: commentDTO,
+			ReplyComment: func() *entity.CommentDTO {
+				if replyComment == nil {
+					return nil
+				}
+				redactBlockedComment(replyComment, user, siteScope, guestHash)
+				return replyComment
+			}(),
 		})
 	})
 }
